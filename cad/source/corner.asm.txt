@@ -1,0 +1,25 @@
+partdown 3
+assembly "Arm with motor" {
+  // 0 turns counter-clockwise from above, 1 clockwise
+  param clockwise: count = 0 in 0..1 "Propeller turns clockwise"
+  use arm = part("arm.part")
+  use stator = part("stator.part")
+  use rotor = part("rotor.part")
+  use prop = part("prop.part", mirror: [none, yz][clockwise])
+  use prop_nut = part("prop_nut.part")
+  use motor_screws = part("screw.part", length: 8 mm, copies: 4)
+  use leg = part("leg.part")
+  use leg_screws = part("screw.part", length: 25 mm, copies: 2)
+  use leg_nuts = part("nut.part", copies: 2)
+
+  joint motor_on = fixed(arm.motor_seat, stator.base, same_way: true)
+  joint spin = revolute(stator.base, rotor.axle, same_way: true, at: 25 deg)
+  joint prop_on = fixed(rotor.prop_seat, prop.under, same_way: true)
+  joint prop_nut_on = fixed(rotor.nut_seat, prop_nut.under, same_way: true)
+  joint motor_screws_in = fixed(arm.motor_screws, motor_screws.seat, same_way: true)
+  joint leg_on = fixed(arm.leg_seat, leg.top, same_way: true)
+  joint leg_screws_in = fixed(arm.leg_heads, leg_screws.seat, same_way: true)
+  joint leg_nut_in = fixed(leg.nut_in, leg_nuts[0].under, same_way: true)
+  joint leg_nut_out = fixed(leg.nut_out, leg_nuts[1].under, same_way: true)
+  fit motor_threads = threaded(motor_screws, stator)
+}

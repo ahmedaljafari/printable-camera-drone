@@ -1,0 +1,14 @@
+ref,qty,description,value,rating,package,critical_check,status
+J1,1,Battery connector,XT60 on short leads,60 A continuous class,wire,Burst current is above the connector rating,to_select
+R1,1,Current shunt,0.2 mOhm 1 %,5 W,2512 or larger,Temperature at 35 A and 140 A,to_select
+U1,1,Current sense amplifier,"Gain 100, one-way",Common mode at least 60 V,SOIC-8 or TSSOP-8,"Common-mode range, bandwidth and output at 0 A",to_select
+D1,1,TVS diode,28 V stand-off one-way,600 W or more,SMB or SMC,Clamp voltage against the ESC limit,to_select
+C1,1,Main capacitor,470 uF to 1000 uF low ESR,50 V preferred,radial on leads,Height and ripple current,to_select
+F1,1,Camera branch fuse,2 A fast,32 V or more,1206,Breaking current with a LiPo source,to_select
+L1,1,Filter coil,10 uH,2 A saturation or more,SMD about 6 x 6 mm,Saturation and resistance under 100 mOhm,to_select
+C2,1,Filter capacitor,220 uF with 0.1 to 0.3 ohm ESR,50 V or more,SMD or radial,Damping and voltage,to_select
+C3,2,Ceramic capacitor,100 nF X7R,50 V,0603,None,to_select
+R2,1,Output filter resistor for the sense signal,1 kOhm,0.1 W,0603,None,to_select
+C4,1,Output filter capacitor for the sense signal,100 nF X7R,16 V,0603,1.6 kHz with R2,to_select
+J2,1,Signal connector to the flight controller,"GND, current, battery voltage",1 A,JST-SH class,Wire order against the flight controller,to_select
+J3,1,Camera supply connector,"GND, filtered voltage",1 A,JST-SH class,Camera voltage range,to_select

@@ -1,0 +1,13 @@
+id,item,failure_mode,effect,cause,severity,occurrence,detection,rpn,mitigation,test,status
+F01,Propeller,Blade hits a person,Serious cut,Bare blades and a powered motor near people,10,4,3,120,"Propellers off for bench work; unplug before anyone comes near; fit guards for teaching",B0,open: no guards in CAD
+F02,Motor mount,PETG softens,Motor tilts and control is lost,Hot motor on the printed mount,9,5,6,270,"Measure mount temperature; stop above 60 C; change arms to ASA or PC",B5,open: not measured
+F03,Arm,Layer crack at the root or leg bolts,Arm folds in flight,Weak layer bond or hard landing,9,4,5,180,"5 walls and 60 % infill; load test; inspect after each landing",B2,estimated only
+F04,Motor screws,Screws loosen or are too long,Motor comes off or winding is damaged,Vibration or wrong length,9,4,4,144,"M3 x 8 with thread locker; turn each motor by hand; check before each flight",B1,procedure only
+F05,Battery,Overload and overheating,Fire or sudden voltage drop,Full throttle wants about 139 A but the rating is 132 A,9,4,4,144,"50 % motor limit; real 120C pack; log current",B4,open: known limit
+F06,Battery,Cells drained too far,Power loss in flight,Hover time is shorter than expected,8,5,3,120,"Timer at 3.5 min for first flights; warning at 3.5 V and landing at 3.3 V per cell",B7,simulated
+F07,Radio link,Signal lost,Uncontrolled flight,Range or antenna or transmitter off,9,3,3,81,"Fail-safe: 1 s hold then landing then motors off; add touchdown detection because without it the propellers turn on the ground for about 5 s",B6,open: no touchdown sensor
+F08,Speed controller,One output fails,Drone flips within about 0.3 s,Overheating or solder fault or short,9,3,6,162,"Smoke stopper on first power-up; current margin 1.56x; motors off above 75 degrees tilt; no people below",B3,simulated: cannot recover
+F09,Motion sensor,Vibration disturbs the gyro,Hot motors or unstable flight,Hard nylon spacers and unbalanced propellers,7,5,4,140,"Balance propellers; soft mount for the flight controller; check the vibration log",B8,open: soft mount not in CAD
+F10,Wiring,Wire touches a propeller,Motor stops,Loose lead near a blade,8,4,2,64,"Tie wires along the arms; turn every propeller by hand",B1,procedure only
+F11,Battery strap,Pack slides or falls out,Balance lost or battery damaged,Strap loose after the first turns,8,3,3,72,"Tight 20 mm strap and tray walls; pull test before each flight",B2,estimated only
+F12,Supply filter,Noise or voltage spikes,Flight controller restarts,Missing capacitor or long battery leads,8,3,5,120,"Low ESR capacitor at the ESC; separate filter for the camera; check with an oscilloscope",B3,open: not measured

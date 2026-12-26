@@ -1,0 +1,42 @@
+partdown 3
+part "Arm" {
+  material "PETG"
+  color "#1f6f78"
+  made by print(walls: 5, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+
+  param motor_xy = 80 mm in 76..88 mm "Motor offset from centre, each way"
+  param height = 14 mm in 10..16 mm "Arm height"
+  param root_w = 21 mm in 16..22 mm "Width at the body"
+  param tip_w = 19 mm in 14..20 mm "Width near the motor"
+  param mount_t = 5 mm in 4..6 mm "Thickness under the motor"
+  param screw_d = 3.4 mm in 3.2..3.8 mm "M3 clearance holes"
+  let reach = motor_xy * sqrt(2)
+  let stack_r = 15.25 mm * sqrt(2)
+
+  // Tapered beam that ends in a round motor seat
+  sketch plan on xy {
+    beam = polygon([[12 mm, -root_w / 2], [50 mm, -root_w / 2], [97 mm, -tip_w / 2], [reach, -tip_w / 2], [reach, tip_w / 2], [97 mm, tip_w / 2], [50 mm, root_w / 2], [12 mm, root_w / 2]])
+    seat = circle(d: 31 mm, center: [reach, 0])
+    outline = round(beam + seat, 3 mm)
+  }
+  body = extrude(plan, height)
+  // The underside rises toward the motor, so M3x8 motor screws reach and the arm is lighter
+  sketch rise on xz { relief = polygon([[88 mm, -1 mm], [88 mm, 0], [103 mm, height - mount_t], [140 mm, height - mount_t], [140 mm, -1 mm]]) }
+  underside = cut(rise)
+  soft_top = chamfer(edges(body.top, body.sides), 0.8 mm)
+  // why: the inner hole is shared with the 30.5 mm electronics stack bolts
+  frame_bolts = hole(body.top, at: [[stack_r, 0], [38 mm, 0]], d: screw_d)
+  leg_bolts = hole(body.top, at: [[53 mm, 0], [77 mm, 0]], d: screw_d)
+  // why: 2207 motors have four M3 holes on a 16 mm circle, not a 16 mm square
+  motor_holes = hole(body.top, at: ring(center: [reach, 0], d: 16 mm, count: 4, start: 45 deg), d: screw_d)
+  // Room for the shaft end and its clip
+  shaft_relief = hole(body.top, at: [reach, 0], d: 8 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame motor_seat = place(origin: [reach, 0, height], z: [0, 0, 1])
+  frame motor_screws = axis(motor_holes, at: underside.wall(edge[2]))
+  frame leg_heads = axis(leg_bolts, at: body.top)
+  frame leg_seat = place(origin: [65 mm, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(body.top, at: [60 mm, 0])
+}

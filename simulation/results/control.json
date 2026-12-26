@@ -1,0 +1,189 @@
+{
+  "note": "Design model, not measurements.",
+  "step_pitch": {
+    "rise_ms": 192.0,
+    "overshoot_pct": 0.0,
+    "settle_ms": 308.0
+  },
+  "step_roll": {
+    "rise_ms": 199.0,
+    "overshoot_pct": 0.0,
+    "settle_ms": 357.0
+  },
+  "gust": {
+    "peak_deg": 8.507,
+    "back_within_4deg_ms": 66.0
+  },
+  "robustness": {
+    "inertia": "+/- 25 %",
+    "motor_lag_ms": [
+      20,
+      45
+    ],
+    "worst_overshoot_pct": 3.341
+  },
+  "failsafe": {
+    "radio_gap_0.5_s": {
+      "events": [
+        [
+          2.0,
+          "RC_HOLD",
+          "radio gap"
+        ],
+        [
+          2.5,
+          "FLYING",
+          "normal"
+        ]
+      ],
+      "final": "FLYING",
+      "touchdown_m_s": null
+    },
+    "radio_lost": {
+      "events": [
+        [
+          2.0,
+          "RC_HOLD",
+          "radio gap"
+        ],
+        [
+          2.995,
+          "LANDING",
+          "radio lost"
+        ],
+        [
+          12.995,
+          "MOTORS_OFF",
+          "landing timer"
+        ]
+      ],
+      "final": "MOTORS_OFF",
+      "touchdown_m_s": 1.524
+    },
+    "burst_sag_0.8_s": {
+      "events": [],
+      "final": "FLYING",
+      "touchdown_m_s": null
+    },
+    "battery_empty": {
+      "events": [
+        [
+          7.995,
+          "LOW_BATTERY",
+          "cell voltage"
+        ],
+        [
+          12.995,
+          "LANDING",
+          "cell voltage"
+        ],
+        [
+          22.995,
+          "MOTORS_OFF",
+          "landing timer"
+        ]
+      ],
+      "final": "MOTORS_OFF",
+      "touchdown_m_s": 1.524
+    },
+    "radio_lost_with_touchdown_detection": {
+      "events": [
+        [
+          2.0,
+          "RC_HOLD",
+          "radio gap"
+        ],
+        [
+          2.995,
+          "LANDING",
+          "radio lost"
+        ],
+        [
+          7.615,
+          "MOTORS_OFF",
+          "touchdown"
+        ]
+      ],
+      "final": "MOTORS_OFF",
+      "touchdown_m_s": 1.524
+    }
+  },
+  "motors_run_on_ground_s": 5.385,
+  "landing_speed_range_m_s": [
+    1.097,
+    2.163
+  ],
+  "landing_timer_height_m": 10.966,
+  "motor_loss": {
+    "events": [
+      [
+        0.746,
+        "MOTORS_OFF",
+        "tilt limit"
+      ]
+    ],
+    "motors_off_after_ms": 246.0
+  },
+  "saturation": {
+    "side_load_nm": 0.1,
+    "events": [
+      [
+        0.3,
+        "SATURATED",
+        "motors at limit"
+      ],
+      [
+        2.31,
+        "FLYING",
+        "normal"
+      ],
+      [
+        2.61,
+        "SATURATED",
+        "motors at limit"
+      ],
+      [
+        3.149,
+        "FLYING",
+        "normal"
+      ],
+      [
+        3.449,
+        "SATURATED",
+        "motors at limit"
+      ],
+      [
+        3.988,
+        "FLYING",
+        "normal"
+      ]
+    ],
+    "final": "FLYING",
+    "asked_deg": 40,
+    "peak_deg": 38.926,
+    "end_deg": 21.473
+  },
+  "saturation_beyond_limit": {
+    "side_load_nm": 0.25,
+    "events": [
+      [
+        1.046,
+        "MOTORS_OFF",
+        "tilt limit"
+      ]
+    ],
+    "final": "MOTORS_OFF"
+  },
+  "targets": {
+    "Step overshoot at most 15 %": true,
+    "Step settles within 700 ms": true,
+    "Gust moves roll less than 15 deg": true,
+    "Overshoot at most 30 % with wrong estimates": true,
+    "Short radio gap returns to FLYING": true,
+    "Radio loss ends with motors off": true,
+    "Short burst sag does not start a landing": true,
+    "Empty battery ends with motors off": true,
+    "Saturation is seen and the drone stays upright": true,
+    "Motor loss stops the motors within 1 s": true
+  }
+}

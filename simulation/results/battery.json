@@ -1,0 +1,67 @@
+{
+  "note": "Model output, not measurements.",
+  "mass_g": 690.22,
+  "reserve": 0.2,
+  "endurance": {
+    "low": {
+      "hover_w": 277.459,
+      "g_per_w": 2.488,
+      "hover_min": 4.4,
+      "gentle_flight_min": 3.385
+    },
+    "nominal": {
+      "hover_w": 247.985,
+      "g_per_w": 2.783,
+      "hover_min": 4.929,
+      "gentle_flight_min": 3.792
+    },
+    "optimistic": {
+      "hover_w": 114.84,
+      "g_per_w": 6.01,
+      "hover_min": 10.729,
+      "gentle_flight_min": 8.253
+    }
+  },
+  "sag": {
+    "hover_full": {
+      "current_a": 9.963,
+      "cell_v": 4.149,
+      "sag_v": 0.309
+    },
+    "limited_burst_full": {
+      "current_a": 33.64,
+      "cell_v": 4.026,
+      "sag_v": 1.043
+    },
+    "unlimited_burst_full": {
+      "current_a": 130.785,
+      "cell_v": 3.72,
+      "sag_v": 2.877
+    },
+    "hover_half": {
+      "current_a": 10.924,
+      "cell_v": 3.784,
+      "sag_v": 0.339
+    },
+    "limited_burst_half": {
+      "current_a": 33.64,
+      "cell_v": 3.666,
+      "sag_v": 1.043
+    },
+    "unlimited_burst_half": {
+      "current_a": 111.288,
+      "cell_v": 3.432,
+      "sag_v": 2.448
+    },
+    "unlimited_burst_half_weak_pack": {
+      "current_a": 100.917,
+      "cell_v": 3.268,
+      "sag_v": 3.431
+    }
+  },
+  "claim_min": [
+    6,
+    9
+  ],
+  "claim_supported_by_bench_data": false
+}

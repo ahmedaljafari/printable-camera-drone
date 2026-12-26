@@ -1,0 +1,44 @@
+{
+  "_about": "Single source of truth for all scripts. status is one of: calculated, vendor_claim, bench_reference (measured by others on a similar motor, not ours), assumed.",
+  "mass_core_target_g":   {"value": 655, "unit": "g", "status": "calculated", "source": "CAD volumes, print settings and listing weights"},
+  "mass_full_target_g":   {"value": 690, "unit": "g", "status": "calculated", "source": "core + 35 g assumed for wiring, capacitor and washers"},
+  "mass_tolerance_g":     {"value": 20, "unit": "g", "status": "assumed", "source": "allowed drift of the budget"},
+  "cg_limit_mm":          {"value": 5, "unit": "mm", "status": "assumed", "source": "design rule: about 3 % of the 160 mm motor spacing"},
+  "motor_offset_x_mm":    {"value": 80, "unit": "mm", "status": "calculated", "source": "cad/source/main.asm.txt"},
+  "motor_offset_y_mm":    {"value": 80, "unit": "mm", "status": "calculated", "source": "cad/source/main.asm.txt"},
+  "inertia_pitch_kgm2":   {"value": 0.00208, "unit": "kg m^2", "status": "calculated", "source": "CAD meshes with printed parts scaled to print weight, 655 g build, about X"},
+  "inertia_roll_kgm2":    {"value": 0.00194, "unit": "kg m^2", "status": "calculated", "source": "as above, about Y (front of the drone is -Y)"},
+
+  "full_thrust_g":        {"value": 1614, "unit": "gf per motor", "status": "vendor_claim", "source": "MAD BSC2207.5 1750KV, 51466 propeller, reseller table (CAD uses a 51433)"},
+  "full_current_a":       {"value": 34.65, "unit": "A per motor", "status": "vendor_claim", "source": "same row"},
+  "full_voltage_v":       {"value": 22.98, "unit": "V", "status": "vendor_claim", "source": "same row"},
+  "motor_limit":          {"value": 0.5, "unit": "fraction", "status": "assumed", "source": "recommended first-flight motor output limit"},
+  "bench_curves": {
+    "status": "bench_reference",
+    "source": "miniquadtestbench.com, about 24 V supply. Similar 2207 1750KV motors, not the motor or propeller in this design. Resistance and 51433 data were not available.",
+    "columns": ["throttle_pct", "thrust_g", "power_w", "current_a"],
+    "dys_storm_gemfan_5149": [[0, 58, 40, 1.66], [25, 206, 76, 3.12], [50, 598, 203, 8.41], [75, 1128, 453, 19.01], [100, 1615, 786, 33.52]],
+    "tmotor_f60_hq_5x4.3x3": [[0, 59, 34, 1.40], [25, 209, 69, 2.86], [50, 621, 199, 8.25], [75, 1198, 466, 19.55], [100, 1785, 827, 35.35]]
+  },
+  "optimistic_efficiency": {"value": 0.45, "unit": "fraction", "status": "assumed", "source": "ideal hover power / electrical power; best case, not supported by the bench curves"},
+  "prop_radius_m":        {"value": 0.0648, "unit": "m", "status": "calculated", "source": "5.1 inch propeller"},
+
+  "esc_continuous_a":     {"value": 55, "unit": "A per motor", "status": "vendor_claim", "source": "F55A 4-in-1 listing"},
+  "esc_margin_min":       {"value": 1.3, "unit": "ratio", "status": "assumed", "source": "design rule"},
+  "tw_min_uncapped":      {"value": 4.0, "unit": "ratio", "status": "assumed", "source": "design rule, half-charged battery"},
+  "tw_min_capped":        {"value": 2.0, "unit": "ratio", "status": "assumed", "source": "design rule: enough for controlled flight"},
+
+  "cells":                {"value": 6, "unit": "cells", "status": "vendor_claim", "source": "6S LiPo listing"},
+  "capacity_ah":          {"value": 1.1, "unit": "Ah", "status": "vendor_claim", "source": "battery listing"},
+  "c_rating":             {"value": 120, "unit": "1/h", "status": "vendor_claim", "source": "battery listing; C ratings are often optimistic"},
+  "cell_r0_mohm":         {"value": 3.0, "low": 2.0, "high": 5.0, "unit": "mOhm", "status": "assumed", "source": "typical range for new 1100 to 1300 mAh packs; no maker figure found"},
+  "cell_r1_mohm":         {"value": 1.5, "unit": "mOhm", "status": "assumed", "source": "slow part of the sag (one RC pair)"},
+  "cell_tau_s":           {"value": 10, "unit": "s", "status": "assumed", "source": "time constant of that RC pair"},
+  "wiring_r_mohm":        {"value": 4.0, "unit": "mOhm", "status": "assumed", "source": "XT60, leads and board, whole pack"},
+  "avionics_w":           {"value": 6.0, "unit": "W", "status": "assumed", "source": "flight controller, receiver, camera"},
+  "ocv_curve": {"status": "assumed", "source": "generic LiPo cell at rest: [charge left, volts]", "points": [[0.0, 3.27], [0.05, 3.61], [0.1, 3.69], [0.2, 3.73], [0.3, 3.77], [0.4, 3.80], [0.5, 3.84], [0.6, 3.87], [0.7, 3.95], [0.8, 4.02], [0.9, 4.11], [1.0, 4.20]]},
+
+  "cell_warn_v":          {"value": 3.5, "unit": "V", "status": "assumed", "source": "filtered, under load"},
+  "cell_land_v":          {"value": 3.3, "unit": "V", "status": "assumed", "source": "filtered, under load"},
+  "claimed_hover_min":    {"value": [6, 9], "unit": "min", "status": "calculated", "source": "earlier rough estimate, shown in the film"}
+}

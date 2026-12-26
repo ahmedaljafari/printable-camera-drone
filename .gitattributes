@@ -1,0 +1,10 @@
+# LF everywhere, so checksums are the same on Windows and Linux
+* text=auto eol=lf
+*.stl binary
+*.3mf binary
+*.step binary
+*.mp4 binary
+*.png binary
+*.jpg binary
+media/film-source/three.min.js linguist-vendored
+media/film-source/data.js linguist-generated

@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+title: Printable camera drone
+message: Design and simulation only. No hardware was built or tested.
+type: software
+authors:
+  - family-names: Aljafari
+    given-names: Ahmed
+    affiliation: Technical University of Cluj-Napoca
+version: 0.1.0-cad-sim
+license: MIT

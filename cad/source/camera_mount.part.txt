@@ -1,0 +1,25 @@
+partdown 3
+part "Camera mount" {
+  material "PETG"
+  color "#f0713a"
+  made by print(walls: 4, infill: 40)
+
+  param camera_w = 19 mm in 14..20 mm "Camera width"
+  param cheek = 3 mm in 2.4..4 mm "Side plate thickness"
+  param pivot_z = 17 mm in 16..20 mm "Pivot height"
+  let inner = camera_w / 2 + 0.3 mm
+
+  sketch base_plan on xy { outline = rect(2 * (inner + cheek), 30 mm, center: [0, -46.5 mm], corner: 2 mm) }
+  base = extrude(base_plan, 2.5 mm)
+  // Side plates reach past the lens, so they are meant to touch the ground first
+  sketch cheek_plan on yz(inner) { side = polygon([[-61.5 mm, 0], [-31.5 mm, 0], [-41 mm, 23 mm], [-57 mm, 23 mm], [-66 mm, 14 mm], [-66 mm, 6 mm]], corner: [0, 0, 6 mm, 5 mm, 3 mm, 3 mm]) }
+  cheek_left = extrude(cheek_plan, cheek)
+  cheek_right = mirror(cheek_left, across: yz)
+  pivots = hole(cheek_left.end, at: [-50 mm, pivot_z], d: 2.3 mm)
+  bolts = hole(base.top, at: grid(center: [0, -46.5 mm], count: [2, 2], step: [12 mm, 21 mm]), d: 3.4 mm)
+
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame nut_seats = axis(bolts, at: base.top)
+  frame pivot = place(origin: [0, -50 mm, pivot_z], z: [-1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(base.bottom, at: [0, -47 mm])
+}

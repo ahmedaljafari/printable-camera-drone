@@ -1,0 +1,14 @@
+partdown 3
+part "Battery strap 20 mm" {
+  mass 4.5 g
+  color "#f0713a"
+  bought
+  designation "20 x 220 mm hook-and-loop battery strap"
+  // rough: drawn already bent round the pack. The closing flap is its own body
+  sketch loop on xz {
+    ring = rect(41.4 mm, 40.1 mm, center: [0, 16.55 mm], corner: 4 mm) - rect(38.4 mm, 37.1 mm, center: [0, 16.55 mm], corner: 1.6 mm)
+    outline = ring - rect(60 mm, 10 mm, center: [0, 37 mm])
+  }
+  band = extrude(loop, 20 mm, both: true)
+  frame deck = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

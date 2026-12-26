@@ -1,0 +1,14 @@
+partdown 3
+part "LiPo battery 6S 1100 mAh" {
+  mass 201 g
+  color "#2f3b63"
+  bought
+  designation "6S 22.2 V 1100 mAh 120C or higher LiPo with XT60, 78 x 38 x 32 mm"
+  sketch plan on xy { outline = rect(38 mm, 78 mm, corner: 3 mm) }
+  pack = extrude(plan, 32 mm)
+  soft = fillet(edges(pack.top, pack.sides), 2.5 mm)
+  sketch words_plan on pack.back { words = text("6S 1100", height: 6 mm, font: bold, at: [0, 13 mm], align: center) }
+  words = cut(words_plan, depth: 0.3 mm)
+  color words.floor "#ffffff"
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

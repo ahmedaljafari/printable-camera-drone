@@ -1,0 +1,44 @@
+{
+ "title": "Hard landing",
+ "format": "5.159",
+ "target": 1.5,
+ "body": "rear_left.arm",
+ "inputs": [
+  "rear_left.arm.motor_xy"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d1h38tls2166136261;axis=z;parts=0s7mb,4,0 2l25h,1,0 5dm0t,1,1 7w25x,1,0 b5uka,4,1 b8dvh,1,0 czyni,42,8 d9lof,1,0 gzcab,16,0 h1tgr,4,0 hn77o,1,1 imddz,1,0 j6mck,1,0 ow00m,4,1 p1bpw,1,0 r1dzp,4,1 stak5,1,0 uojy0,8,0 v3fcz,4,0 v46oo,3,2 wm4bf,1,0;5dm0t:contact=12,128.6,12,55.2 -15.5,15.5,-15.5,15.5 0,14,14,14;b5uka:contact=12,128.6,95.2,128.6 -15.5,15.5,-15.5,15.5 0,14,14,14;czyni:contact=12,128.6,17.7,34.1,50.3,74.3,104.7,104.7,116.1,116.1,25.4,41.9,55.7,79.7,110.2,110.2,121.5,121.5 -15.5,15.5,-8.4,-8.4,-3.9,-3.9,-2.7,-2.7,2.9,2.9,-2.9,-2.9,2.7,2.7,3.9,3.9,8.4,8.4 0,14,0,0,0,0,6,6,6,6,14,14,14,14,14,14,14,14;hn77o:contact=12,128.6,12,50.9 -15.5,15.5,-15.5,15.5 0,14,0,0;ow00m:contact=12,128.6,48.5,81.5 -15.5,15.5,-8,8 0,14,0,0;r1dzp:contact=12,128.6,102.2,124.1 -15.5,15.5,-11,11 0,14,14,14;v46oo:contact=12,128.6,12,12,15.5,15.5 -15.5,15.5,-15.5,12,-12,15.5 0,14,0,0,14,14;czyni:material=304 stainless;rear_left.arm.motor_xy @ rear_left.arm.motor_xy:mm1:80 @ rear_left.arm.motor_xy=80;ow00m:layout=4090,65,0,0,-15.5,116.6,31,14;#=q3vmko",
+  "touches": "0=1;0:czyni=1;1=1;1:ow00m=1",
+  "strength": "formed=",
+  "answer": "source=d1h38tls2166136261;axis=z;solid=788648359;strength=4131495636;up=[0,0,1];asked=1688460761;seconds=25",
+  "edges": "lhxq15=x 65~65 12~82 middle max0:54.7 min1:75.3,y 0~0 -10~10 middle min2:7.5 max3:-7.5,z 0~0 0~0 near min:0 min:0|leg_bolts hole [0,0,-1] from [51.3,-1.7,0] to [54.7,1.7,14] 0t7z-m3x4-313-tll9-@2sb4|leg_bolts hole [0,0,-1] from [75.3,-1.7,0] to [78.7,1.7,14] 0t7z-s0yb-313-xd92-@c6ef|body flat [0.02,1,0] from [50.03,9.5,0] to [96.97,10.5,13.2] 0t7z-9ak9-96-l7uh-vi7n-@2ge2|body flat [0.02,-1,0] from [50.03,-10.5,0] to [96.97,-9.5,13.2] 0t7z-9ak9-96-01e8-enum-@4zke"
+ },
+ "partBox": [
+  [12,-15.5,0],
+  [128.64,15.5,14]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "temperature": "35 °C",
+ "clamps": [
+  {
+   "name": "Frame bolts",
+   "faces": [
+    "frame_bolts hole [0,0,-1] from [19.87,-1.7,0] to [23.27,1.7,14] 0t7z-m3x4-313-vhy8-@slr1",
+    "frame_bolts hole [0,0,-1] from [36.3,-1.7,0] to [39.7,1.7,14] 0t7z-s0yb-313-1kr5-@9pra"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Leg push",
+   "faces": [
+    "body flat [0,0,-1] from [12,-10.5,0] to [88,10.5,0] 0t7z-lpm3-96-@rkz7"
+   ],
+   "spot": ["65 mm",0,0],
+   "force": [0,0,"200 N"]
+  }
+ ]
+}
