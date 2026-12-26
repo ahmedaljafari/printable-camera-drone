@@ -40,5 +40,5 @@
 
   "cell_warn_v":          {"value": 3.5, "unit": "V", "status": "assumed", "source": "filtered, under load"},
   "cell_land_v":          {"value": 3.3, "unit": "V", "status": "assumed", "source": "filtered, under load"},
-  "claimed_hover_min":    {"value": [6, 9], "unit": "min", "status": "calculated", "source": "earlier rough estimate, shown in the film"}
+  "claimed_hover_min":    {"value": [6, 9], "unit": "min", "status": "calculated", "source": "first rough estimate, replaced by the battery model"}
 }

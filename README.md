@@ -43,7 +43,7 @@ A small quadcopter with a 3D-printed frame for hobby and university use. Ahmed A
 
 ### Revised estimate: hover time
 
-The film and earlier notes say 6 to 9 minutes. Thrust-stand data for two similar motors gives about 2.5 to 2.8 g/W near hover, so the model now gives **4.4 to 4.9 minutes** with 20 % charge left. The theoretical best case is 10.7 minutes. Neither figure is measured, and the thrust-stand data has no point between about 60 and 200 g per motor, where hover (173 g) lies. Plan first flights for 3.5 minutes until test B7 is done.
+The first notes said 6 to 9 minutes. The film now shows the new estimate, rounded to 4 to 5 minutes. Thrust-stand data for two similar motors gives about 2.5 to 2.8 g/W near hover, so the model now gives **4.4 to 4.9 minutes** with 20 % charge left. The theoretical best case is 10.7 minutes. Neither figure is measured, and the thrust-stand data has no point between about 60 and 200 g per motor, where hover (173 g) lies. Plan first flights for 3.5 minutes until test B7 is done.
 
 ![Battery model](simulation/results/battery_sag.png)
 
