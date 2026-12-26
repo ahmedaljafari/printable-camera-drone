@@ -1,0 +1,48 @@
+name: Checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.13"]
+    env:
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Mass, balance, thrust and current
+        run: python scripts/verify_budget.py
+      - name: Battery model
+        run: python simulation/budget/battery_sag_model.py --out out
+      - name: Control and fail-safe model
+        run: python simulation/control/pid_fail_safe_sim.py --check --out out
+      - name: Tables, print files, links and README numbers
+        run: python scripts/check_repo.py
+      - name: Release checksums
+        run: sha256sum --check --strict SHA256SUMS && python scripts/make_checksums.py --check
+      - name: Tests
+        run: python -m pytest -q
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: simulation-results-py${{ matrix.python }}
+          path: out/
+          if-no-files-found: warn
