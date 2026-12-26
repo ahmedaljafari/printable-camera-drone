@@ -3,8 +3,8 @@
 **Status: a plan. Nothing here has been built or measured.** Follow the manuals of the boards you buy. Pin names and wire orders differ between makers.
 
 ```mermaid
-flowchart LR
-  BAT["6S LiPo 1100 mAh<br/>18 to 25.2 V"] -->|XT60, 12 AWG| PDB
+flowchart TD
+  BAT["6S LiPo 1100 mAh<br/>18 to 25.2 V"] -->|XT60, 12 AWG| SH
   subgraph PDB["Power path (optional board)"]
     SH["0.2 mOhm shunt<br/>current sense"] --> BUS["Power bus<br/>low ESR capacitor + TVS"]
     BUS --> LC["Small LC filter<br/>camera branch only"]
