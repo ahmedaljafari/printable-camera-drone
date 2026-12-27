@@ -130,6 +130,14 @@ pytest
 
 [Watch the 1-minute film](media/assembly_film.mp4) (no sound). It shows printing, assembly and an animated flight.
 
+### New version with smart modules
+
+[![Title picture of the film](media/modular_drone_film.jpg)](media/modular_drone_film.mp4)
+
+[Watch the 1-minute film of the modular version](media/modular_drone_film.mp4) (no sound, 47 MB). It shows a newer version of the drone: assembly, two circuit boards, modules that slide in, their start-up and an animated flight.
+
+This version is also **computer design and simulation only**; nothing was built or flown. It is heavier (820 g, calculated), its hover time (about 4 minutes) is calculated, and the start-up times come from a simulation of the boards. Its design files are not in this repository: the files here belong to the first version.
+
 ## Known problems
 
 - Hover time is shorter than first claimed.
