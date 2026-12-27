@@ -1,0 +1,31 @@
+partdown 3
+part "Bottom plate" {
+  material "PETG"
+  color "#e9e6df"
+  made by print(walls: 4, infill: 50)
+  or made by laser, material "Carbon fibre plate" (density: 1600 kg/m3)
+
+  param thick = 3 mm in 2.5..5 mm "Thickness"
+  param arm_h = 14 mm in 10..16 mm "Arm height, same as in the arm"
+  let c = 25.5 mm
+
+  // Four lobes, one under each arm
+  sketch plan on xy {
+    hub = circle(r: 27 mm)
+    lobes = spin(slot(from: [0, 0], to: [c, c], width: 21 mm), count: 4)
+    outline = round(hub + lobes, 6 mm) - circle(d: 16 mm)
+  }
+  plate = extrude(plan, thick)
+  stack_bolts = hole(plate.bottom, at: grid(center: [0, 0], count: [2, 2], step: [30.5 mm, 30.5 mm]), d: 3.4 mm)
+  outer_bolts = hole(plate.bottom, at: ring(center: [0, 0], d: 76 mm, count: 4, start: 45 deg), d: 3.4 mm)
+  // Marks the flying direction. Drawn on the underside, where +y points to the front
+  sketch label on plate.bottom { words = text("FRONT", height: 5 mm, font: bold, at: [0, 14 mm], align: center) }
+  mark = cut(label, depth: 0.6 mm)
+
+  frame arm_seats = spin(place(origin: [0, 0, thick], z: [0, 0, 1], x: [1, 1, 0]), count: 4, about: z)
+  frame stack_heads = axis(stack_bolts, at: plate.bottom)
+  frame outer_heads = axis(outer_bolts, at: plate.bottom)
+  frame mid_seat = place(origin: [0, 0, thick + arm_h], z: [0, 0, 1])
+  frame underside = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(plate.bottom, at: [0, 0])
+}

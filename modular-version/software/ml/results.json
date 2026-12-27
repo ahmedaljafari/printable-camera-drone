@@ -1,0 +1,138 @@
+{
+ "note": "simulated units only; not measured on real motors",
+ "train_units": 3000,
+ "test_units": 1200,
+ "config": {
+  "logistic": {
+   "cross_validation": 0.92,
+   "test": 0.921,
+   "harder_units": 0.833
+  },
+  "used": "net alpha 3",
+  "net alpha 3": {
+   "cross_validation": 0.926,
+   "test": 0.932,
+   "harder_units": 0.832
+  },
+  "net alpha 30": {
+   "cross_validation": 0.918,
+   "test": 0.92,
+   "harder_units": 0.824
+  },
+  "forest (comparison only)": {
+   "cross_validation": 0.931,
+   "test": 0.932,
+   "harder_units": 0.828
+  },
+  "answers": {
+   "answers_given": 0.89,
+   "correct_when_sure": 0.976
+  },
+  "labels": [
+   "motor only",
+   "arm, empty",
+   "arm, loaded",
+   "antenna"
+  ],
+  "confusion_test": [
+   [
+    296,
+    27,
+    0,
+    0
+   ],
+   [
+    42,
+    239,
+    0,
+    5
+   ],
+   [
+    0,
+    0,
+    299,
+    0
+   ],
+   [
+    0,
+    8,
+    0,
+    284
+   ]
+  ]
+ },
+ "fault": {
+  "logistic": {
+   "cross_validation": 0.973,
+   "test": 0.974,
+   "harder_units": 0.912
+  },
+  "used": "logistic",
+  "net alpha 3": {
+   "cross_validation": 0.972,
+   "test": 0.978,
+   "harder_units": 0.911
+  },
+  "net alpha 30": {
+   "cross_validation": 0.96,
+   "test": 0.969,
+   "harder_units": 0.895
+  },
+  "forest (comparison only)": {
+   "cross_validation": 0.972,
+   "test": 0.978,
+   "harder_units": 0.913
+  },
+  "answers": {
+   "answers_given": 0.962,
+   "correct_when_sure": 0.987
+  },
+  "labels": [
+   "healthy",
+   "friction",
+   "weak motor",
+   "loose joint",
+   "obstacle"
+  ],
+  "confusion_test": [
+   [
+    289,
+    0,
+    3,
+    1,
+    0
+   ],
+   [
+    0,
+    229,
+    0,
+    0,
+    0
+   ],
+   [
+    7,
+    0,
+    239,
+    0,
+    0
+   ],
+   [
+    20,
+    0,
+    0,
+    150,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    262
+   ]
+  ],
+  "false_alarms_healthy": 0.003,
+  "missed_faults": 0.015
+ },
+ "seconds": 40
+}

@@ -1,0 +1,50 @@
+{
+ "scene": "artificial test scene, no real photo",
+ "colours": [
+  {
+   "rgb": [
+    92,
+    104,
+    58
+   ],
+   "share": 0.23
+  },
+  {
+   "rgb": [
+    79,
+    91,
+    45
+   ],
+   "share": 0.22
+  },
+  {
+   "rgb": [
+    104,
+    86,
+    60
+   ],
+   "share": 0.22
+  },
+  {
+   "rgb": [
+    122,
+    126,
+    75
+   ],
+   "share": 0.19
+  },
+  {
+   "rgb": [
+    48,
+    56,
+    36
+   ],
+   "share": 0.15
+  }
+ ],
+ "colour_difference": {
+  "plain grey": 16.0,
+  "pattern": 0.9
+ },
+ "seam_check": 0.4
+}

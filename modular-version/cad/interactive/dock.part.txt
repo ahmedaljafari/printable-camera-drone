@@ -1,0 +1,27 @@
+partdown 3
+part "Dock plate" {
+  material "PETG"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  color "#39434d"
+  // The same plate is screwed to every host. Its slot is open at the front (-Y)
+  param gap = 0.2 mm in 0.1..0.4 mm "Sliding gap per side"
+  let deep = 3 mm + gap
+  let thick = 2 mm + deep
+  sketch plan on xy { outline = rect(50 mm, 50 mm, corner: 6 mm) + rect(14 mm, 15 mm, center: [0, 26.5 mm], corner: 2.5 mm) }
+  plate = extrude(plan, thick, down: true)
+  sketch slot_shape on xz(26 mm) { rail = polygon([[-19 mm - gap, -thick], [19 mm + gap, -thick], [22 mm + gap, -2 mm], [-22 mm - gap, -2 mm]]) }
+  slot = cut(slot_shape, depth: 48 mm)
+  // why: the key stops a module that is put in the wrong way round, before its contacts touch
+  sketch key_plan on xy(-thick) { key = rect(6 mm, 12 mm, center: [0, 18 mm]) }
+  key = extrude(key_plan, thick - 1 mm)
+  sketch window_plan on xy { window = rect(36.8 mm, 8 mm) }
+  window = cut(window_plan, depth: 2.5 mm)
+  bolts = hole(slot.wall(rail.edge[2]), at: grid(center: [0, 0], count: [2, 2], step: [30.5 mm, 30.5 mm]), d: 3.4 mm, countersink_d: 6.4 mm)
+  insert_hole = hole(plate.bottom, at: [0, -29.5 mm], d: 4.2 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame insert_seat = place(origin: [0, 29.5 mm, -thick], z: [0, 0, -1])
+  frame bolt_heads = axis(bolts, at: slot.wall(rail.edge[2]))
+  frame rail = place(origin: [0, 0, -thick], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(plate.top, at: [0, 20 mm])
+}

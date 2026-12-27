@@ -1,0 +1,41 @@
+partdown 3
+part "Power module case" {
+  material "PETG"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  color "#e2703a"
+  // Same axes as the lid: z = 0 is the lid's shoulder, the module hangs below it
+  let bottom = -16 mm
+  let floor_z = -10.8 mm
+  sketch plan on xy(-2.5 mm) { outline = rect(50 mm, 50 mm, corner: 6 mm) + rect(14 mm, 15 mm, center: [0, 26.5 mm], corner: 2.5 mm) }
+  body = extrude(plan, -2.5 mm - bottom, down: true)
+  sketch front_ear on xy(-2.5 mm) { ear = rect(12 mm, 12 mm, center: [0, -26 mm], corner: 2.5 mm) }
+  ear = extrude(front_ear, 7.5 mm, down: true)
+  sketch room_plan on xy(-2.5 mm) { room = rect(45.2 mm, 45.2 mm, corner: 3.6 mm) }
+  room = cut(room_plan, depth: -2.5 mm - floor_z)
+  sketch post_plan on xy(floor_z - 0.5 mm) { posts = repeat(rect(7.6 mm, 6.4 mm), at: [[-15.5 mm, 19.8 mm], [15.5 mm, 19.8 mm]]) }
+  posts = extrude(post_plan, -2 mm - floor_z)
+  lid_threads = hole(body.top, at: [[-15.5 mm, 19.4 mm], [15.5 mm, 19.4 mm], [0, -28.6 mm]], d: 2.1 mm, depth: 6.5 mm)
+  sketch slot_shape on xz(26 mm) { rail = polygon([[-19.2 mm, bottom], [19.2 mm, bottom], [22.2 mm, bottom + 3.2 mm], [-22.2 mm, bottom + 3.2 mm]]) }
+  slot = cut(slot_shape, depth: 48 mm)
+  sketch key_plan on xy(bottom) { key = rect(6 mm, 12 mm, center: [0, 18 mm]) }
+  key = extrude(key_plan, 4 mm)
+  sketch window_plan on xy(floor_z + 0.5 mm) { window = rect(36.8 mm, 8 mm) }
+  pin_window = cut(window_plan, depth: 4 mm)
+  // Openings for the CAN lead and the battery lead
+  sketch can_shape on yz(-22 mm) { opening = rect(12 mm, 5.2 mm, center: [-8 mm, floor_z + 4.8 mm], corner: 0.8 mm) }
+  can_window = cut(can_shape, depth: 4 mm)
+  sketch battery_shape on yz(26 mm) { opening = rect(8 mm, 4.5 mm, center: [8.5 mm, -5.75 mm], corner: 0.8 mm) }
+  battery_window = cut(battery_shape, depth: 4 mm)
+  sketch board_posts_plan on xy(floor_z - 0.5 mm) { posts = repeat(circle(d: 4.4 mm), at: [[-17.8 mm, 12.8 mm], [-17.8 mm, -18.8 mm], [17.8 mm, 12.8 mm], [17.8 mm, -18.8 mm]]) }
+  board_posts = extrude(board_posts_plan, 1.9 mm)
+  sketch pilots on xy(floor_z + 1.4 mm) { holes = repeat(circle(d: 1.6 mm), at: [[-17.8 mm, 12.8 mm], [-17.8 mm, -18.8 mm], [17.8 mm, 12.8 mm], [17.8 mm, -18.8 mm]]) }
+  board_threads = cut(pilots, depth: 2.7 mm)
+  lock_hole = hole(body.top, at: [0, 29.5 mm], d: 3.4 mm)
+  sketch label on body.left { words = text("POWER", height: 4 mm, font: bold, at: [-11.5 mm, -10 mm], align: center) }
+  mark = cut(label, depth: 0.5 mm)
+  color mark.floor "#ffffff"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame rail = place(origin: [0, 0, bottom], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(body.bottom, at: [0, 28 mm])
+}

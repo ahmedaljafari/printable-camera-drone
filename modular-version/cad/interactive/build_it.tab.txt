@@ -1,0 +1,756 @@
+{
+ "title": "Build it",
+ "about": "Print the parts, buy the rest, put it together",
+ "show": "build",
+ "format": "4.160",
+ "tools": [
+  "Filament printer, 220 x 220 mm bed",
+  "5.5 mm and 8 mm wrenches",
+  "Soldering iron",
+  "Multimeter",
+  "Scale",
+  "2.5, 2, 1.5 and 1.3 mm hex keys",
+  "Bench supply with a current limit"
+ ],
+ "buy": [
+  {
+   "name": "{material} filament",
+   "parts": [
+    "arm.part",
+    "leg.part",
+    "bottom_plate.part",
+    "mid_plate.part",
+    "battery_deck.part",
+    "camera_mount.part",
+    "dock.part",
+    "lid.part",
+    "case_power.part",
+    "case_sensor.part"
+   ],
+   "note": "About {parts.mass as mass}, for: {parts}. Not PLA: warm motors soften it.",
+   "inputs": [
+    "material = PETG or PA12"
+   ]
+  },
+  {
+   "name": "XT60 lead and 35 V capacitor",
+   "note": "Often packed with the speed controller.",
+   "count": 1
+  },
+  {
+   "name": "Double-sided foam tape",
+   "note": "Holds the receiver."
+  },
+  {
+   "name": "Small cable ties",
+   "count": 10
+  },
+  {
+   "name": "Radio transmitter",
+   "note": "Must match the receiver.",
+   "count": 1
+  },
+  {
+   "name": "LiPo charger and fire-safe bag",
+   "count": 1
+  },
+  {
+   "name": "Current-limited smoke stopper, XT60",
+   "note": "For the first power-up.",
+   "count": 1
+  },
+  {
+   "name": "Safety glasses",
+   "count": 1
+  },
+  {
+   "name": "Medium (removable) thread locker",
+   "note": "Metal threads only. It can crack PETG, so keep it off the plastic."
+  },
+  {
+   "name": "M3 washers, 7 mm wide",
+   "note": "Under every screw head, nut and post that presses on plastic, but not the motor screws.",
+   "count": 40
+  },
+  {
+   "name": "Propeller guards for 5.1 inch",
+   "note": "Strongly advised for teaching. Not in this model: check they fit the motor mounts.",
+   "count": 4
+  },
+  {
+   "name": "Power board, contact board and sensor board",
+   "note": "Order them from the project's fabrication files, but only after an electronics engineer has reviewed them.",
+   "count": 1
+  },
+  {
+   "name": "Battery splitter, XT60 to XT60 and XT30, with fuse",
+   "note": "Fuse 7.5 A, rated 32 V DC or more, within 50 mm of the battery plug. It feeds the power module through a 20 AWG silicone cable, soldered to J1 of the power board. Have it checked with the boards.",
+   "count": 1
+  }
+ ],
+ "before": [
+  {
+   "title": "Check the rules first",
+   "note": "This drone weighs more than 250 g and has a camera. In the EU you normally register, take the online test, and fly a home-built drone this heavy in subcategory A3: no uninvolved people, and 150 m from built-up areas.\nCheck your national aviation authority before you fly."
+  },
+  {
+   "title": "Check parts before you print",
+   "note": "Motor: four M3 holes on a 16 mm circle, M5 shaft.\nElectronics: 30.5 x 30.5 mm holes.\nBattery: up to 78 x 38 mm.\nOther sizes need a changed model."
+  },
+  {
+   "title": "Have the boards reviewed",
+   "note": "Nothing here has been built or tested yet. An electronics engineer must check the power, sensor and contact boards before you order them."
+  }
+ ],
+ "inputs": [
+  "rear_left.arm.motor_xy = 80 mm",
+  "rear_left.arm.mount_t = 5 mm"
+ ],
+ "steps": [
+  {
+   "title": "Screw the motors to the arms",
+   "note": "Use the M3 x 8 screws, from below. Do them up crosswise.\nFirst measure how deep the motor's threads are. The screws go in 3 mm: if that reaches the windings, use shorter ones.\nThen check with the multimeter: no connection between any motor wire and the screws. Turning the motor by hand does not show this fault.\nA tiny drop of thread locker on each screw tip.",
+   "moves": [
+    {
+     "add": [
+      "rear_left.stator",
+      "rear_left.rotor"
+     ],
+     "on": "rear_left.arm",
+     "from": "+z"
+    },
+    {
+     "add": "rear_left.motor_screws",
+     "on": "rear_left.arm",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "rear_right.stator",
+      "rear_right.rotor"
+     ],
+     "on": "rear_right.arm",
+     "from": "+z"
+    },
+    {
+     "add": "rear_right.motor_screws",
+     "on": "rear_right.arm",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "front_right.stator",
+      "front_right.rotor"
+     ],
+     "on": "front_right.arm",
+     "from": "+z"
+    },
+    {
+     "add": "front_right.motor_screws",
+     "on": "front_right.arm",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "front_left.stator",
+      "front_left.rotor"
+     ],
+     "on": "front_left.arm",
+     "from": "+z"
+    },
+    {
+     "add": "front_left.motor_screws",
+     "on": "front_left.arm",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Bolt a leg under each arm",
+   "note": "Two M3 x 25 screws from above, nuts below.\nSlip each nut in from the side, hold it with a wrench and turn the screw.\nThe legs are 45 mm tall, to make room for the modules.\nThe foot leans outward, toward the motor.\nWashers on both sides, thread locker on the nut.",
+   "moves": [
+    {
+     "add": "rear_left.leg",
+     "on": "rear_left.arm",
+     "from": "-z"
+    },
+    {
+     "add": "rear_left.leg_screws",
+     "on": "rear_left.arm",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "rear_left.leg_nuts[0]",
+     "on": "rear_left.leg",
+     "from": [
+      -1,
+      1,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      "-3 mm"
+     ],
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "rear_left.leg_nuts[1]",
+     "on": "rear_left.leg",
+     "from": [
+      -1,
+      1,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      "-3 mm"
+     ],
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "rear_right.leg",
+     "on": "rear_right.arm",
+     "from": "-z"
+    },
+    {
+     "add": "rear_right.leg_screws",
+     "on": "rear_right.arm",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "rear_right.leg_nuts[0]",
+     "on": "rear_right.leg",
+     "from": [
+      -1,
+      -1,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      "-3 mm"
+     ],
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "rear_right.leg_nuts[1]",
+     "on": "rear_right.leg",
+     "from": [
+      -1,
+      -1,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      "-3 mm"
+     ],
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "front_right.leg",
+     "on": "front_right.arm",
+     "from": "-z"
+    },
+    {
+     "add": "front_right.leg_screws",
+     "on": "front_right.arm",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "front_right.leg_nuts[0]",
+     "on": "front_right.leg",
+     "from": [
+      1,
+      -1,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      "-3 mm"
+     ],
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "front_right.leg_nuts[1]",
+     "on": "front_right.leg",
+     "from": [
+      1,
+      -1,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      "-3 mm"
+     ],
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "front_left.leg",
+     "on": "front_left.arm",
+     "from": "-z"
+    },
+    {
+     "add": "front_left.leg_screws",
+     "on": "front_left.arm",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "front_left.leg_nuts[0]",
+     "on": "front_left.leg",
+     "from": [
+      1,
+      1,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      "-3 mm"
+     ],
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "front_left.leg_nuts[1]",
+     "on": "front_left.leg",
+     "from": [
+      1,
+      1,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      "-3 mm"
+     ],
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Bolt the dock under the bottom plate",
+   "note": "First press the brass insert into the dock with a soldering iron.\nThe word FRONT faces down. The dock's open end points to the front.\nPush the four flat M3 x 45 screws up from inside the dock's slot. Their heads must not stick out.\nTape the heads for now.",
+   "moves": [
+    {
+     "add": "stack.dock",
+     "on": "bottom",
+     "from": "-z"
+    },
+    {
+     "add": "stack.insert",
+     "on": "stack.dock",
+     "from": "-z",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "stack_screws",
+     "on": "stack.dock",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Drop the arms on the screws",
+   "note": "The inner hole of each arm goes over a long screw.",
+   "moves": [
+    {
+     "add": "rear_left.arm",
+     "on": "bottom",
+     "from": "+z"
+    },
+    {
+     "add": "rear_right.arm",
+     "on": "bottom",
+     "from": "+z"
+    },
+    {
+     "add": "front_right.arm",
+     "on": "bottom",
+     "from": "+z"
+    },
+    {
+     "add": "front_left.arm",
+     "on": "bottom",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Fix the camera mount to its plate",
+   "note": "Four M3 x 10 screws from below, nuts on top.",
+   "moves": [
+    {
+     "add": "camera_mount",
+     "on": "middle",
+     "from": "+z"
+    },
+    {
+     "add": "mount_screws",
+     "on": "middle",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "mount_nuts",
+     "on": "camera_mount",
+     "from": "+z",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Clamp the arms with the middle plate",
+   "note": "Camera at the FRONT end.\nWashers under the screw heads and posts, thread locker on the metal threads.\nTighten gently, about 0.3 Nm: PETG crushes easily.",
+   "moves": [
+    {
+     "add": "middle",
+     "on": "rear_left.arm",
+     "from": "+z"
+    },
+    {
+     "add": "standoffs",
+     "on": "middle",
+     "from": "+z"
+    },
+    {
+     "add": "frame_screws",
+     "on": "bottom",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Fit and solder the speed controller",
+   "note": "5 mm spacers first, then the board.\nSolder the motor wires, the XT60 lead and the capacitor.\nMeasure: plus and minus must not be connected.\nTie the wires along the arms, away from the propellers.\nTie the capacitor and battery lead to the slots at the back of the middle plate.",
+   "moves": [
+    {
+     "add": "low_spacers",
+     "on": "middle",
+     "from": "+z"
+    },
+    {
+     "add": "esc",
+     "on": "low_spacers",
+     "from": "+z"
+    }
+   ],
+   "do": {
+    "tool": "soldering_iron",
+    "on": "esc.board.top"
+   }
+  },
+  {
+   "title": "Add the flight controller",
+   "note": "8 mm spacers, board, then nuts with a drop of thread locker.\nSnug, not hard: these screws also hold the arms and the dock. Take off the tape.\nPoint the board's arrow to the front, or set its angle in the software.\nPush a soft cap onto each of the four screw ends. They keep the bare ends away from the battery in a crash.",
+   "moves": [
+    {
+     "add": "high_spacers",
+     "on": "esc",
+     "from": "+z"
+    },
+    {
+     "add": "controller",
+     "on": "high_spacers",
+     "from": "+z"
+    },
+    {
+     "add": "stack_nuts",
+     "on": "controller",
+     "from": "+z",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "screw_caps",
+     "on": "stack_nuts",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Tape the receiver at the back",
+   "note": "Keep its antenna away from carbon, metal and the battery.",
+   "moves": [
+    {
+     "add": "receiver",
+     "on": "middle",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Mount the camera",
+   "note": "Lower the camera in from above.\nTwo M2 x 6 screws through the side plates.\nStart with about 15 degrees of tilt.",
+   "moves": [
+    {
+     "add": "camera",
+     "on": "camera_mount",
+     "from": "+z"
+    },
+    {
+     "add": "camera_screws[0]",
+     "on": "camera_mount",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "camera_screws[1]",
+     "on": "camera_mount",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Screw the battery deck on",
+   "note": "First feed the strap up through both long slots.\nThen four M3 x 8 screws into the posts.",
+   "moves": [
+    {
+     "add": "strap",
+     "on": "deck",
+     "from": "-z"
+    },
+    {
+     "add": "deck",
+     "on": "standoffs",
+     "from": "+z"
+    },
+    {
+     "add": "deck_screws",
+     "on": "deck",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Put the power module together",
+   "note": "Test the board on the bench first, with the current limited to 0.1 A.\nFour M2 x 4 screws hold the board.\nLead the battery cable and the CAN cable out through the side openings.\nThe lid takes two cap screws at the back and one flat screw at the front, M2.5 x 8.",
+   "moves": [
+    {
+     "add": "stack.power.board",
+     "on": "stack.power.case",
+     "from": "+z"
+    },
+    {
+     "add": "stack.power.board_screws",
+     "on": "stack.power.board",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "stack.power.lid",
+     "on": "stack.power.case",
+     "from": "+z"
+    },
+    {
+     "add": "stack.power.rear_screws",
+     "on": "stack.power.lid",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "stack.power.front_screw",
+     "on": "stack.power.lid",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Put the sensor module together",
+   "note": "The camera and the distance sensor face the two windows in the floor.\nSolder the contact board's wires to the sensor board by their names, then lay it flush in the lid.",
+   "moves": [
+    {
+     "add": "stack.sensor.board",
+     "on": "stack.sensor.case",
+     "from": "+z"
+    },
+    {
+     "add": "stack.sensor.board_screws",
+     "on": "stack.sensor.board",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "stack.sensor.lid",
+     "on": "stack.sensor.case",
+     "from": "+z"
+    },
+    {
+     "add": "stack.sensor.rear_screws",
+     "on": "stack.sensor.lid",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "stack.sensor.front_screw",
+     "on": "stack.sensor.lid",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "stack.sensor.contacts",
+     "on": "stack.sensor.lid",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Slide both modules in and lock them",
+   "note": "BATTERY UNPLUGGED.\nThe narrow front tab points to the front of the drone. A module turned the wrong way stops halfway: do not force it.\nPower module first, then the sensor module.\nOne M3 x 30 screw through the rear tab locks both.",
+   "moves": [
+    {
+     "add": "stack.power",
+     "on": "stack.dock",
+     "from": "-y"
+    },
+    {
+     "add": "stack.sensor",
+     "on": "stack.power",
+     "from": "-y"
+    },
+    {
+     "add": "stack.lock_screw",
+     "on": "stack.sensor.case",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Bench test with no propellers",
+   "note": "PROPELLERS OFF. Use the smoke stopper first.\nSet up the radio, an arm switch and the failsafe. Switch the radio off: the motors must stop.\nSet the motor output limit to 50 %.\nCompare the battery voltage on screen with the multimeter. Set a loud low-battery alarm at 3.5 V per cell, and a flight timer.\nFront left and rear right turn clockwise from above, the other two counter-clockwise.\nUnplug the battery.",
+   "show": [
+    "controller",
+    "esc"
+   ]
+  },
+  {
+   "title": "Fit the battery",
+   "note": "Use a real 120C or higher pack.\nClose the strap tight, and tuck the leads away from the propellers.\nLead the power module's fused cable up the back of the frame, sleeve it and tie it clear of the propellers. It plugs into the splitter, next to the battery plug.\nLeave the battery UNPLUGGED.",
+   "moves": [
+    {
+     "add": "battery",
+     "on": "deck",
+     "from": "+z"
+    },
+    {
+     "add": "strap_flap",
+     "on": "battery",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Propellers last, battery unplugged",
+   "note": "Match each propeller to its motor's direction. The raised edge leads.\nTighten the M5 lock nuts, and pull on each propeller.",
+   "moves": [
+    {
+     "add": "rear_left.prop",
+     "on": "rear_left.rotor",
+     "from": "+z"
+    },
+    {
+     "add": "rear_left.prop_nut",
+     "on": "rear_left.prop",
+     "from": "+z",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "rear_right.prop",
+     "on": "rear_right.rotor",
+     "from": "+z"
+    },
+    {
+     "add": "rear_right.prop_nut",
+     "on": "rear_right.prop",
+     "from": "+z",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "front_right.prop",
+     "on": "front_right.rotor",
+     "from": "+z"
+    },
+    {
+     "add": "front_right.prop_nut",
+     "on": "front_right.prop",
+     "from": "+z",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "front_left.prop",
+     "on": "front_left.rotor",
+     "from": "+z"
+    },
+    {
+     "add": "front_left.prop_nut",
+     "on": "front_left.prop",
+     "from": "+z",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Fly, then unplug before touching",
+   "note": "Before each flight: check every screw, propeller and the strap. The lock screw must be tight.\nLand only on flat ground: under 7 mm is free below the module.\nOutdoors, everyone well away. Plug in, step back, then arm.\nFirst flight: hover for one minute, land, disarm, unplug. Motors too hot to touch? Stop.\nLand at once when the battery alarm sounds: expect only about 4 minutes. Never recharge a pack that fell below 3.0 V per cell.\nAfter each early flight, check that the motor screws are still tight.\nAlways disarm and unplug before anyone comes near.\nCharge at 1.1 A, never alone. Do not reuse a swollen or crashed pack.",
+   "show": [
+    "battery"
+   ]
+  }
+ ],
+ "flexible": [
+  "strap",
+  "strap_flap"
+ ]
+}

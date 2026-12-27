@@ -8,3 +8,7 @@
 *.jpg binary
 media/film-source/three.min.js linguist-vendored
 media/film-source/data.js linguist-generated
+*.pdf binary
+*.npz binary
+modular-version/pcb/** linguist-generated
+modular-version/cad/interactive/*.mesh.txt linguist-generated

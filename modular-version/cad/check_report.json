@@ -1,0 +1,135 @@
+{
+ "parts": {
+  "dock_x1": {
+   "valid": true,
+   "solids": 1,
+   "closed": true,
+   "cm3": 6.64,
+   "size": [
+    50.0,
+    59.0,
+    5.2
+   ]
+  },
+  "lid_x3": {
+   "valid": true,
+   "solids": 1,
+   "closed": true,
+   "cm3": 10.88,
+   "size": [
+    50.0,
+    66.0,
+    5.5
+   ]
+  },
+  "shell_power": {
+   "valid": true,
+   "solids": 1,
+   "closed": true,
+   "cm3": 12.51,
+   "size": [
+    50.0,
+    66.0,
+    13.5
+   ]
+  },
+  "shell_sensor": {
+   "valid": true,
+   "solids": 1,
+   "closed": true,
+   "cm3": 11.58,
+   "size": [
+    50.0,
+    66.0,
+    11.5
+   ]
+  },
+  "shell_actuation": {
+   "valid": true,
+   "solids": 1,
+   "closed": true,
+   "cm3": 12.25,
+   "size": [
+    50.0,
+    66.0,
+    13.5
+   ]
+  },
+  "drone_leg_tall_x4": {
+   "valid": true,
+   "solids": 1,
+   "closed": true,
+   "cm3": 17.24,
+   "size": [
+    33.0,
+    20.0,
+    45.0
+   ]
+  },
+  "turntable_base": {
+   "valid": true,
+   "solids": 1,
+   "closed": true,
+   "cm3": 102.59,
+   "size": [
+    160.0,
+    90.0,
+    20.0
+   ]
+  },
+  "turntable_top": {
+   "valid": true,
+   "solids": 1,
+   "closed": true,
+   "cm3": 28.39,
+   "size": [
+    70.0,
+    70.0,
+    46.0
+   ]
+  },
+  "joint_base": {
+   "valid": true,
+   "solids": 1,
+   "closed": true,
+   "cm3": 146.33,
+   "size": [
+    150.0,
+    90.0,
+    100.0
+   ]
+  },
+  "joint_link": {
+   "valid": true,
+   "solids": 1,
+   "closed": true,
+   "cm3": 16.85,
+   "size": [
+    154.0,
+    44.0,
+    6.0
+   ]
+  }
+ },
+ "assemblies": {
+  "drone": {
+   "parts": 124,
+   "pairs_tested": 109,
+   "overlaps": []
+  },
+  "turntable": {
+   "parts": 18,
+   "pairs_tested": 33,
+   "overlaps": []
+  },
+  "joint": {
+   "parts": 17,
+   "pairs_tested": 38,
+   "overlaps": []
+  }
+ },
+ "leg_gap_mm": 15.62,
+ "slide_out_collisions": 0,
+ "reversed_module_stops_mm_before_home": 13,
+ "ground_clearance_mm": 6.8
+}

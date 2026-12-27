@@ -1,0 +1,221 @@
+{
+ "sensor supply": {
+  "value": 3.288,
+  "allowed": [
+   3.23,
+   3.37
+  ],
+  "unit": "V"
+ },
+ "converter frequency": {
+  "value": 300.0,
+  "allowed": [
+   250,
+   350
+  ],
+  "unit": "kHz"
+ },
+ "shortest on-time": {
+  "value": 434.921,
+  "allowed": [
+   100,
+   10000.0
+  ],
+  "unit": "ns"
+ },
+ "coil ripple": {
+  "value": 0.283,
+  "allowed": [
+   0.2,
+   0.5
+  ],
+  "unit": "A"
+ },
+ "ripple capacitor": {
+  "value": 3300.0,
+  "allowed": [
+   524.904214559387,
+   10000.0
+  ],
+  "unit": "pF"
+ },
+ "feedback ripple, nominal": {
+  "value": 20.209,
+  "allowed": [
+   19,
+   25
+  ],
+  "unit": "mV"
+ },
+ "feedback ripple, lowest input": {
+  "value": 18.191,
+  "allowed": [
+   12,
+   25
+  ],
+  "unit": "mV"
+ },
+ "coupling capacitor": {
+  "value": 220.0,
+  "allowed": [
+   143.67816091954023,
+   300
+  ],
+  "unit": "pF"
+ },
+ "converter starts at": {
+  "value": 15.135,
+  "allowed": [
+   14,
+   16
+  ],
+  "unit": "V"
+ },
+ "switch-over, lowest": {
+  "value": 2.64,
+  "allowed": [
+   2.6,
+   3.0
+  ],
+  "unit": "V, controller still works"
+ },
+ "switch-over, highest": {
+  "value": 3.1,
+  "allowed": [
+   2.6,
+   3.22224
+  ],
+  "unit": "V, must stay below the sensor supply"
+ },
+ "currents_ma": {
+  "controller": [
+   60,
+   118
+  ],
+  "distance sensor": [
+   95,
+   150
+  ],
+  "camera 2.8 V": [
+   36,
+   50
+  ],
+  "camera 1.2 V": [
+   35,
+   50
+  ],
+  "CAN driver": [
+   15,
+   60
+  ],
+  "motion sensor": [
+   0.6,
+   1
+  ]
+ },
+ "highest total current": {
+  "value": 429,
+  "allowed": [
+   0,
+   700
+  ],
+  "unit": "mA of 1000"
+ },
+ "fuse load at the lowest battery": {
+  "value": 0.098,
+  "allowed": [
+   0,
+   0.5
+  ],
+  "unit": "A of a 1 A fuse"
+ },
+ "recognition supply, before V+": {
+  "value": 90,
+  "allowed": [
+   0,
+   100
+  ],
+  "unit": "mA; controller slowed to 60 MHz (30 mA hot), CAN sending; sensors off"
+ },
+ "small supply heat": {
+  "value": 0.162,
+  "allowed": [
+   0,
+   0.3
+  ],
+  "unit": "W"
+ },
+ "camera output high against controller input": {
+  "value": 0.21,
+  "allowed": [
+   0.1,
+   1
+  ],
+  "unit": "V margin"
+ },
+ "controller output high at the camera": {
+  "value": 0.5,
+  "allowed": [
+   0,
+   1.0
+  ],
+  "unit": "V above camera supply, limit +1 V"
+ },
+ "camera clock": {
+  "value": 16,
+  "allowed": [
+   6,
+   24
+  ],
+  "unit": "MHz"
+ },
+ "crystal load": {
+  "value": 9.0,
+  "allowed": [
+   8,
+   10
+  ],
+  "unit": "pF, 4 pF stray assumed"
+ },
+ "bus pull-up current": {
+  "value": 1.5,
+  "allowed": [
+   0,
+   3
+  ],
+  "unit": "mA"
+ },
+ "current into the controller if EN touches V+": {
+  "value": 2.16,
+  "allowed": [
+   0,
+   5
+  ],
+  "unit": "mA"
+ },
+ "power in that resistor": {
+  "value": 46.656,
+  "allowed": [
+   0,
+   62.5
+  ],
+  "unit": "mW"
+ },
+ "enable level from module P": {
+  "value": 2.75,
+  "allowed": [
+   2.3099999999999996,
+   3.3
+  ],
+  "unit": "V at the controller"
+ },
+ "typical heat in the closed box": {
+  "value": 0.993,
+  "allowed": [
+   0,
+   1.32
+  ],
+  "unit": "W, 80 % converter efficiency assumed"
+ },
+ "heat_at_highest_currents_w": 1.76
+}

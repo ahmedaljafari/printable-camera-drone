@@ -1,0 +1,16 @@
+{
+ "antenna_full_turn_hits": 0,
+ "antenna_gap_mm": 5.5,
+ "link_free_deg": 260,
+ "link_blocked_at": [
+  -130,
+  -120,
+  -110,
+  -100,
+  -90,
+  -80,
+  -70,
+  -60,
+  -50
+ ]
+}

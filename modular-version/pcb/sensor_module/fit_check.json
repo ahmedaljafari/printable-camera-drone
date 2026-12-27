@@ -1,0 +1,10 @@
+{
+ "solids": 75,
+ "board_thickness": 1.51,
+ "hits": [],
+ "free_height_parts_to_floor": 0.8,
+ "free_height_to_lid": 2.9,
+ "smallest_gap_board_to_case": 0.6,
+ "camera_hits_mm3": 0.0,
+ "view_blocked_mm3": 0.0
+}

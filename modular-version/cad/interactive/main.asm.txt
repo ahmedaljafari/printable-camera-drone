@@ -1,0 +1,70 @@
+partdown 3
+assembly "Camera drone with smart modules" {
+  use bottom = part("bottom_plate.part")
+  use rear_left = assembly("corner.asm", clockwise: 0)
+  use rear_right = assembly("corner.asm", clockwise: 1)
+  use front_right = assembly("corner.asm", clockwise: 0)
+  use front_left = assembly("corner.asm", clockwise: 1)
+  use middle = part("mid_plate.part")
+  use low_spacers = part("spacer.part", length: 5 mm, copies: 4)
+  use esc = part("esc.part")
+  use high_spacers = part("spacer.part", length: 8 mm, copies: 4)
+  use controller = part("flight_controller.part")
+  use stack_screws = part("flat_screw.part", length: 45 mm, copies: 4)
+  use stack = assembly("stack_sensor.asm")
+  use stack_nuts = part("nut.part", copies: 4)
+  use screw_caps = part("screw_cap.part", copies: 4)
+  use receiver = part("receiver.part")
+  use standoffs = part("standoff.part", copies: 4)
+  use frame_screws = part("screw.part", length: 25 mm, copies: 4)
+  use camera_mount = part("camera_mount.part")
+  use camera = part("camera.part")
+  use camera_screws = part("screw.part", d: 2 mm, length: 6 mm, copies: 2)
+  use mount_screws = part("screw.part", length: 10 mm, copies: 4)
+  use mount_nuts = part("nut.part", copies: 4)
+  use deck = part("battery_deck.part")
+  use deck_screws = part("screw.part", length: 8 mm, copies: 4)
+  use battery = part("battery.part")
+  use strap = part("strap.part")
+  use strap_flap = part("strap_flap.part")
+
+  // Front is -Y
+  joint arm_rl = fixed(bottom.arm_seats[0], rear_left.arm.base, same_way: true)
+  joint arm_rr = fixed(bottom.arm_seats[1], rear_right.arm.base, same_way: true)
+  joint arm_fr = fixed(bottom.arm_seats[2], front_right.arm.base, same_way: true)
+  joint arm_fl = fixed(bottom.arm_seats[3], front_left.arm.base, same_way: true)
+  joint middle_on = fixed(bottom.mid_seat, middle.under, same_way: true)
+
+  // Electronics stack on four long bolts
+  joint low_spacers_on = fixed(middle.stack_tops, low_spacers.under, same_way: true)
+  joint esc_on = fixed(middle.over, esc.under, same_way: true, offset_a: place(origin: [0, 0, 5 mm], z: [0, 0, 1]))
+  joint high_spacers_on = fixed(middle.stack_tops, high_spacers.under, same_way: true, offset_a: place(origin: [0, 0, 6.6 mm], z: [0, 0, 1]))
+  joint controller_on = fixed(middle.over, controller.under, same_way: true, offset_a: place(origin: [0, 0, 14.6 mm], z: [0, 0, 1]))
+  joint stack_nuts_on = fixed(middle.stack_tops, stack_nuts.under, same_way: true, offset_a: place(origin: [0, 0, 16.2 mm], z: [0, 0, 1]))
+  joint screw_caps_on = fixed(middle.stack_tops, screw_caps.under, same_way: true, offset_a: place(origin: [0, 0, 18.6 mm], z: [0, 0, 1]))
+  joint stack_screws_in = fixed(stack.dock.bolt_heads, stack_screws.seat, same_way: true)
+  // The dock hangs under the bottom plate. The modules come out to the front
+  joint dock_on = fixed(bottom.underside, stack.dock.home, same_way: true)
+  joint receiver_on = fixed(middle.receiver_seat, receiver.under, same_way: true)
+
+  // Top deck on standoffs
+  joint standoffs_on = fixed(middle.outer_tops, standoffs.under, same_way: true)
+  joint frame_screws_in = fixed(bottom.outer_heads, frame_screws.seat, same_way: true)
+  joint deck_on = fixed(middle.over, deck.under, same_way: true, offset_a: place(origin: [0, 0, 30 mm], z: [0, 0, 1]))
+  joint deck_screws_in = fixed(deck.bolt_heads, deck_screws.seat, same_way: true)
+  joint battery_on = fixed(deck.pack_seat, battery.under, same_way: true)
+  joint strap_on = fixed(deck.strap_seat, strap.deck, same_way: true)
+  joint strap_flap_on = fixed(strap.deck, strap_flap.deck, same_way: true)
+
+  // Camera, tilts up
+  joint mount_on = fixed(middle.over, camera_mount.under, same_way: true)
+  joint mount_screws_in = fixed(middle.camera_heads, mount_screws.seat, same_way: true)
+  joint mount_nuts_on = fixed(camera_mount.nut_seats, mount_nuts.under, same_way: true)
+  joint camera_tilt = revolute(camera_mount.pivot, camera.pivot, same_way: true, limit: 0..30 deg, at: 15 deg)
+  joint camera_screw_l = fixed(camera.screw_left, camera_screws[0].seat, same_way: true)
+  joint camera_screw_r = fixed(camera.screw_right, camera_screws[1].seat, same_way: true)
+
+  fit frame_threads = threaded(frame_screws, standoffs)
+  fit deck_threads = threaded(deck_screws, standoffs)
+  fit camera_threads = threaded(camera_screws, camera)
+}

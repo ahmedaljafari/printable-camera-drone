@@ -1,0 +1,129 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Reconfigurable smart modules</title><style>
+@page{size:A4;margin:14mm 16mm 13mm}body{font:10pt/1.4 "Segoe UI",sans-serif;color:#1c2329;margin:0}h1{font-size:22pt;line-height:1.15;margin:0 0 4mm}h2{font-size:14pt;margin:5mm 0 1.6mm;color:#145a72;break-after:avoid}p,ul,ol{margin:0 0 2.6mm}li{margin-bottom:.8mm}
+table{border-collapse:collapse;width:100%;margin:1.5mm 0 3.5mm;break-inside:avoid}th,td{border-bottom:.3mm solid #cdd5da;padding:1.3mm 2mm;text-align:left;vertical-align:top}th{background:#eaf0f3}
+.note{border-left:1.2mm solid #f0713a;background:#fdf3ec;padding:2.5mm 3.5mm;margin:3mm 0;break-inside:avoid}figure{margin:2mm 0 4mm;break-inside:avoid}img{width:100%;display:block;object-fit:contain;background:#dfe5ea}figcaption{font-size:9pt;color:#4b5861;margin-top:1mm}.two{display:grid;grid-template-columns:1fr 1fr;gap:5mm}.sub{color:#4b5861}a{color:#145a72}</style>
+<h1>Family of reconfigurable smart modules</h1>
+<p class="sub">Stage report: hardware, software and algorithms, December 2026<br>Ahmed Aljafari, Technical University of Cluj-Napoca</p>
+<div class="note"><b>Status: 3D model, calculations, three board designs, control logic and algorithms tested in simulation.</b> Nothing has been printed, made or tested on real parts. All values are estimates. No electronics engineer has reviewed the boards yet.</div>
+<p>Three modules with the same connector can equip three different machines: an observation drone, a robot joint and a turntable for an antenna. The modules slide onto a rail and are locked with a single screw.</p>
+<figure><img src="../pictures/drone.jpg" style="height:74mm"><figcaption>The drone with the power and communication module (blue) and the sensor module (green). The orange legs are 14 mm taller.</figcaption></figure>
+<h2>1. What already exists</h2>
+<table><tr><th>Topic</th><th>What the sources show</th><th>What this project uses</th></tr>
+<tr><td>Modular robots</td><td>Studies describe modules by their connectors, actuators and how alike the modules are [1]</td><td>One connector for the whole family</td></tr>
+<tr><td>Drone payloads</td><td>The Mod Payload standard defines common shapes and interfaces, with a small class for small drones [2]</td><td>Fixed size and fixed signal list. The project does not comply with this standard</td></tr>
+<tr><td>Module recognition</td><td>DroneCAN gives addresses to new devices automatically [3]</td><td>Each smart module sends its type and limits</td></tr>
+<tr><td>Motor control</td><td>Compact controllers of 38 x 38 x 9 mm with CAN FD [4]</td><td>This size set the size of the modules</td></tr>
+<tr><td>Fault detection</td><td>Simple classifiers on current, temperature and vibration can find motor faults [5]. A model trained only on simulations reached 70 % on a real robot, and 80 % after adaptation [14]</td><td>Simple classifiers. The simulated results must be confirmed on the real motor</td></tr>
+<tr><td>Motor tuning</td><td>On a simulated axis, Bayesian search tuned the speed loop in 19 to 44 trials, close to a full grid search [15]</td><td>The same method, compared with random search</td></tr>
+<tr><td>Camouflage</td><td>The main background colours can be found with k-means grouping; the method is sensitive to noise [16]</td><td>K-means in the Lab colour space, with 5 colours</td></tr></table>
+<p>Source [14] was read in full, [15] and [16] for the most part. The others rest on summaries and product pages. Read the articles in full before citing them in the thesis.</p>
+<h2>2. The chosen modules</h2>
+<table><tr><th>Module</th><th>Job</th><th>Height</th><th>Estimated mass</th></tr>
+<tr><td><b>P</b>, power and communication</td><td>Switches and protects the supply, gives 5 V, links the modules over CAN FD and recognises them</td><td>16 mm</td><td>44 g</td></tr>
+<tr><td><b>S</b>, sensors</td><td>Small camera, distance sensor, motion sensor</td><td>14 mm</td><td>41 g</td></tr>
+<tr><td><b>A</b>, actuation</td><td>Runs one turning motor with a position sensor</td><td>16 mm</td><td>does not fly</td></tr></table>
+<p>The base is 50 x 50 mm, limited by the free space between the drone's legs. The flight motors stay on their existing controller, because they need more current than the connector allows.</p>
+<figure><img src="../pictures/modules_exploded.jpg" style="height:80mm"><figcaption>Modules P and S taken apart. From top to bottom: lid with rail, board, case, then the same for the sensor module.</figcaption></figure>
+<h2>3. The common connector</h2>
+<ul><li><b>Mechanical:</b> 45° dovetail rail, 3 mm high, with a gap of 0.2 mm on each side. A key in the slot stops a reversed module before the pins reach the contacts.</li>
+<li><b>Lock:</b> one M3 screw goes through all stacked modules.</li>
+<li><b>Electrical:</b> ten contacts in one row: 2 GND, 2 supply, EN, 5 V, CAN H, CAN L, ID, signal GND. While sliding, each pin touches only its own contact.</li>
+<li><b>Limit:</b> about 5 A in total, which is 111 W at 22.2 V. Each supply pin carries at most 2.5 A. The pin's data sheet gives 6.5 A [8], but an older catalogue of the same maker gives 2 A [17], so the pin temperature must be measured.</li>
+<li><b>Battery:</b> module P is always first and gets its voltage through a short cable with a plug. The dock on the machine has no contacts.</li>
+<li><b>Recognition:</b> a 10 kΩ resistor for module S and 22 kΩ for module A.</li></ul>
+<p><b>Start order:</b> the module is detected, gets 5 V, sends its data, is checked, and only then gets the battery voltage. The motor stays still until a separate command. Module A is an exception: its bought controller can talk only after it gets battery voltage, so it is recognised by its resistor.</p>
+<figure><img src="../pictures/drone_modules_out.jpg" style="height:72mm"><figcaption>The modules come out at the front, between the legs, after removing one screw.</figcaption></figure>
+<h2>4. Board of module P</h2>
+<figure><img src="../pictures/board_p.jpg" style="height:74mm"><figcaption>Board of 40 x 36 mm with 4 copper layers (picture made from the KiCad design).</figcaption></figure>
+<table><tr><th>Block</th><th>Job</th><th>Calculated value</th></tr>
+<tr><td>Input</td><td>Fuse, protection against reversed battery and overvoltage</td><td>7 A, 28 V clamp</td></tr>
+<tr><td>Main switch, TPS26631 [9]</td><td>Off at start. Turns on only after the module is recognised and stays off after a fault</td><td>4.9 A limit; 9.9 A for 25 ms</td></tr>
+<tr><td>Supply, LM5164 [10]</td><td>5 V and 3.3 V for the controller, limited 5 V for the next module</td><td>1 A; 110 to 150 mA</td></tr>
+<tr><td>Controller, STM32G431</td><td>Measures voltage, current and temperature; talks over CAN FD</td><td>16 MHz crystal</td></tr></table>
+<p><b>Heat is the real limit.</b> At 5 A the board loses about 2.4 W, but the closed case can give off only 1.4 W. That allows about 3.7 A for long periods.</p>
+<h2>5. Board of module S</h2>
+<figure><img src="../pictures/board_s_camera.jpg" style="height:74mm"><figcaption>Board of 44 x 36.8 mm. All parts are on the side facing the ground. The camera (black) connects through the flat cable (orange); its shape is simplified, with assumed sizes.</figcaption></figure>
+<table><tr><th>Block</th><th>Job</th><th>Calculated value</th></tr>
+<tr><td>Small supply</td><td>Starts the controller from the 5 V contact, for recognition</td><td>below 100 mA</td></tr>
+<tr><td>Sensor supply, LM5164 [10]</td><td>3.3 V from the battery voltage, after the module is accepted. TPS2116 [11] picks the source automatically</td><td>1 A; 300 kHz</td></tr>
+<tr><td>Controller, STM32H563 [12]</td><td>Has a camera input and CAN FD. The controller of module P has no camera input</td><td>640 KB memory</td></tr>
+<tr><td>Sensors</td><td>Camera OV2640, distance VL53L5CX [7], motion LSM6DSO [13]</td><td>8 x 8 zones</td></tr></table>
+<p>The estimated heat in normal use is about 1.0 W, and the case can give off about 1.3 W. At the highest currents of all parts it would reach 1.76 W, so full load is allowed only for short periods. The window in the case was enlarged to 12 x 8.4 mm to keep the view of the distance sensor clear.</p>
+<h2>6. Contact board</h2>
+<figure><img src="../pictures/contact_board.jpg" style="height:58mm"><figcaption>Board of 36.4 x 7.6 mm in the lid of modules S and A. Top: the gold contacts, pressed by the pins of the module above. Bottom: the back, with pads for the wires. The ground contacts are longer and touch first.</figcaption></figure>
+<h2>7. Software</h2>
+<p>The logic is written in C. The same code runs in the tests and is meant for the boards. The programs for the controllers of boards P and S are written and build for the real chips. They ran unchanged on strict virtual copies of the two boards: a sensor module was working 101 ms after the start. <b>They have not run on real boards. Taking pictures and measuring distance are not written yet;</b> the program of board S only finds these two sensors and sends the motion values.</p>
+<figure><img src="../pictures/software_start.png" style="height:56mm;background:#fff"><figcaption>Inserting and removing a sensor module, in simulation. The battery is connected to the module only after the check and is cut at once on removal.</figcaption></figure>
+<table><tr><th>Function</th><th>Behaviour</th></tr>
+<tr><td>Recognition</td><td>Checks type, version, consumption and voltage. The drone accepts only module S, the ground machines only module A</td></tr>
+<tr><td>Protection</td><td>Switches off on short circuit, lost contact, heat, long high current or empty battery. A restart needs a confirmation</td></tr>
+<tr><td>Motor</td><td>Limits for angle, speed, acceleration and torque. Without a new command for 0.5 s it brakes and holds. The messages match the maker's examples [18]</td></tr>
+<tr><td>Landing</td><td>Combines distance and motion. It only informs; it does not stop the flight motors</td></tr>
+<tr><td>Radio link</td><td>Counts missing packets and asks for the safe mode when the link is lost. It only listens, it does not transmit</td></tr></table>
+<p>All 40 tests pass, 14 of them on the virtual boards. One of the others simulates more than 300,000 milliseconds of random events and checks at every step that battery voltage never reaches a module that was not accepted.</p>
+<h2>8. Learning algorithms</h2>
+<p>The motor makes a 4-second test move. From it the software estimates inertia, friction and weight, and two small models, running in C, give the answer. The models were trained on 3000 simulated motors.</p>
+<table><tr><th>Task</th><th>1200 new simulated motors</th><th>More different motors, double noise</th></tr>
+<tr><td>Recognise the configuration</td><td>93.2 %</td><td>83.2 %</td></tr>
+<tr><td>Detect the fault</td><td>97.4 %</td><td>91.2 %</td></tr></table>
+<figure><img src="../pictures/ml_results.png" style="height:80mm;background:#fff"><figcaption>Each row shows how the cases of one simulated state were classified. The most common errors: an empty arm taken for a bare motor, and a loose joint that was missed.</figcaption></figure>
+<p><b>Motor tuning.</b> After 20 test moves, the error score of the loaded arm fell from 6.9 to 2.32. Bayesian search was not better than random search (2.11), probably because there are only two parameters.</p>
+<div class="note"><b>All these results come from simulation.</b> Expect lower ones on a real motor. The models must be trained again with measured data.</div>
+<h2>9. Camouflage cover for the ground equipment</h2>
+<figure><img src="../software/camouflage/output/scene_and_pattern.png" style="height:70mm;background:#fff"><figcaption>Left: artificial test scene. Right: the pattern to print, with the same colours and shares.</figcaption></figure>
+<p>A program takes the main colours from a photo of the place and makes a pattern for a fabric cover on the base of the antenna turntable. On the test scene the colour difference fell from 16.0 (plain grey) to 0.9. The score compares only colours, not how hard the object is to notice. The turning panel passes only 3.7 mm above the cover, so the fabric must be tight, and the temperature must be measured with the cover on.</p>
+<h2>10. The three applications</h2>
+<div class="two"><figure><img src="../pictures/turntable.jpg" style="height:62mm"><figcaption>Antenna turntable: modules P + A, panel of 150 x 150 mm.</figcaption></figure>
+<figure><img src="../pictures/joint.jpg" style="height:62mm"><figcaption>Robot joint: the same modules P + A, arm of 120 mm.</figcaption></figure>
+</div>
+<h2>11. Results of the calculations</h2>
+<table><tr><th>Drone</th><th>Before</th><th>With modules P + S</th></tr>
+<tr><td>Mass</td><td>690 g</td><td>820 g</td></tr>
+<tr><td>Hover time</td><td>4.4 to 4.9 min</td><td>3.9 to 4.3 min</td></tr>
+<tr><td>Lift to weight, motors limited to 50 %</td><td>3.5</td><td>2.9 (rule: at least 2)</td></tr></table>
+<table><tr><th>Check</th><th>Result</th><th>Rule</th></tr>
+<tr><td>Overlaps between parts, three assemblies</td><td>none</td><td>none</td></tr>
+<tr><td>Taking the modules off the drone</td><td>no collisions</td><td>no collisions</td></tr>
+<tr><td>Ground clearance under the module</td><td>6.8 mm</td><td>at least 5 mm</td></tr>
+<tr><td>New leg, side knock of 120 N</td><td>margin 2.0</td><td>at least 1.5</td></tr>
+<tr><td>Antenna, 10 m/s wind</td><td>margin 2.6</td><td>at least 1.5</td></tr>
+<tr><td>Antenna, full turn</td><td>smallest gap 5.5 mm</td><td>no collisions</td></tr>
+<tr><td>Robot arm, 50 g at 120 mm</td><td>margin 2.5</td><td>at least 1.5</td></tr>
+<tr><td>Heat the case can give off, 35 °C outside and 60 °C inside</td><td>about 1.4 W</td><td>to be measured</td></tr></table>
+<p>The margin of the leg was scaled from the calculation of the first version, not from a new analysis.</p>
+<h2>12. Limits and risks</h2>
+<ul><li>The small ground clearance needs landing on a flat surface.</li>
+<li>The distance sensor does not measure below 20 mm. Touchdown must also be confirmed by the motion sensor.</li>
+<li>The taller legs twist the drone arm 1.6 times more in a side knock. The arm was not checked for this case.</li>
+<li>Module A must be used at low current until its temperature is measured.</li>
+<li>The robot arm has about 260° of free movement, and only −20° to 200° on a flat table. The limit must be set in software.</li>
+<li>The supply and EN contacts are next to each other. The short-circuit protection must be tested first.</li>
+<li>Motor holes, thread depth, camera and pin length must be checked on the real parts.</li>
+<li>Open points of the safety check of the drone: the plastic arms can soften under hot motors (PA12 is better than PETG). A fused battery branch for module P has to be chosen. The battery deck was raised by 5 mm and the four long screw ends got soft caps: they are now 10 mm from the battery instead of 5 mm. The longer deck posts bend more in a crash; their strength was not calculated.</li>
+<li>The contact order of the camera must be checked before ordering board S. A reversed cable would put voltage on the signal contacts.</li></ul>
+<h2>13. What the project does not include</h2>
+<p>The project contains no weapons, weapon mounts, aiming systems or jamming transmitters. The thesis topic mentions jamming as an example. Instead, the project <b>detects</b> the loss of the radio link and asks for the safe mode.</p>
+<h2>14. Next steps</h2>
+<table><tr><th>When</th><th>Work</th></tr>
+<tr><td>January 2027</td><td>Review of the three boards by an electronics engineer, check of the real camera, print of a rail test piece, order of the pins</td></tr>
+<tr><td>March 2027</td><td>First run of the programs on real boards, pictures and distance, measurements on the motor, new training of the models</td></tr>
+<tr><td>June 2027</td><td>Practical build by the build guide: first the antenna turntable and the arm, the drone last</td></tr></table>
+<h2>Sources</h2>
+<ol style="font-size:9pt"><li>Liang et al., Decoding Modular Reconfigurable Robots, 2023. <a href="https://arxiv.org/abs/2310.09743v1">arxiv.org/abs/2310.09743</a></li>
+<li>Mod Payload Design Standard, Johns Hopkins APL. <a href="https://www.jhuapl.edu/work/publications/mod-payload">jhuapl.edu</a></li>
+<li>DroneCAN, Application level functions. <a href="https://dronecan.github.io/Specification/6._Application_level_functions">dronecan.github.io</a></li>
+<li>mjbots, moteus hardware specifications. <a href="https://mjbots.github.io/moteus/reference/hardware">mjbots.github.io</a></li>
+<li>Finding fault types of BLDC motors within UAVs using machine learning techniques, Heliyon, 2024. <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11070806/">PMC11070806</a></li>
+<li>iFlight, iPower GM5208-12. <a href="https://shop.iflight.com/ipower-motor-gm5208-12-brushless-gimbal-motor-pro279">shop.iflight.com</a></li>
+<li>STMicroelectronics, VL53L5CX. <a href="https://www.st.com/en/imaging-and-photonics-solutions/vl53l5cx.html">st.com</a></li>
+<li>Mill-Max, spring pin, 0906 series data sheet. <a href="https://www.mill-max.com/products/datasheet/0906-2-15-20-75-14-11-0">mill-max.com</a></li>
+<li>Texas Instruments, TPS2663, SLVSE94G. <a href="https://www.ti.com/lit/pdf/SLVSE94">ti.com</a></li>
+<li>Texas Instruments, LM5164, SNVSAU4D. <a href="https://www.ti.com/lit/pdf/SNVSAU4">ti.com</a></li>
+<li>Texas Instruments, TPS2116, SLVSFG1A. <a href="https://www.ti.com/lit/ds/symlink/tps2116.pdf">ti.com</a></li>
+<li>STMicroelectronics, STM32H563. <a href="https://www.st.com/resource/en/datasheet/stm32h563ri.pdf">st.com</a></li>
+<li>STMicroelectronics, LSM6DSO. <a href="https://www.st.com/resource/en/datasheet/lsm6dso.pdf">st.com</a></li>
+<li>Chen et al., A domain adaptation neural network for digital twin-supported fault diagnosis, 2025. <a href="https://arxiv.org/html/2505.21046v1">arxiv.org/abs/2505.21046</a></li>
+<li>Khosravi et al., Cascade Control: Data-Driven Tuning Approach Based on Bayesian Optimization, 2020. <a href="https://arxiv.org/abs/2005.03970">arxiv.org/abs/2005.03970</a></li>
+<li>Wan et al., Combining Max pooling-Laplacian theory and k-means clustering for novel camouflage pattern design, 2022. <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9715738/">PMC9715738</a></li>
+<li>Mill-Max, catalogue, page 26. <a href="https://www.mill-max.com/sites/default/files/external/catalog/2020-06/026.pdf">mill-max.com</a></li>
+<li>mjbots, moteus CAN protocol. <a href="https://mjbots.github.io/moteus/protocol/can/">mjbots.github.io</a></li></ol></html>

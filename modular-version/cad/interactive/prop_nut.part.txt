@@ -1,0 +1,10 @@
+partdown 3
+part "M5 propeller lock nut" {
+  mass 1.2 g
+  color "#c3c7cc"
+  bought
+  designation "M5 flanged lock nut"
+  sketch plan on xy { outline = ngon(6, across: 8 mm) - circle(d: 5.05 mm) }
+  nut = extrude(plan, 5 mm)
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

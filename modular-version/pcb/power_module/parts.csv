@@ -1,0 +1,49 @@
+references,quantity,value,footprint,note
+J1,1,From host: V+ V+ GND GND,WirePads_1x04_P3.4mm,20 AWG wires to the lid pads
+F1,1,7A,Fuse_Littelfuse-NANO2-451_453,Littelfuse 0451007
+Q1,1,AO4485,SOIC-8_3.9x4.9mm_P1.27mm,reverse battery protection
+D1,1,12V,D_SOD-123,BZT52C12
+R1 R10 R12 R15 R18 R20,6,100k,R_0402_1005Metric,
+D2,1,SMBJ28A,D_SMB,"surge clamp, one-directional"
+C1 C8,2,100n 50V,C_0402_1005Metric,
+U1,1,TPS26631PWP,HTSSOP-20-1EP_4.4x6.5mm_P0.65mm_EP3.4x6.5mm_Mask2.96x2.96mm_ThermalVias,"electronic fuse, off until the module is accepted, latches off after a fault"
+C4,1,1u 50V,C_0805_2012Metric,
+C5 C18 C20 C21 C22 C27 C28,7,100n,C_0402_1005Metric,soft start about 50 ms
+R2,1,3.65k,R_0402_1005Metric,limit 4.9 A
+R3,1,33k,R_0402_1005Metric,keeps the switch off during reset
+R4,1,8.06k,R_0402_1005Metric,
+R5 R30 R31 R28,4,1k,R_0402_1005Metric,
+C6 C9 C10 C29,4,10n,C_0402_1005Metric,
+R6 R7 R11 R13 R22 R23 R29 R26 R27,9,10k,R_0402_1005Metric,
+R8,1,560k,R_0402_1005Metric,
+R9,1,43k,R_0402_1005Metric,
+C7,1,10u 50V,C_1206_3216Metric,
+D3,1,SS36,D_SMA,clamps the negative kick at switch-off
+U2,1,LM5164DDA,HSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.1mm_ThermalVias,"5 V, 1 A, 300 kHz"
+C2 C3,2,4.7u 50V,C_1206_3216Metric,
+R14,1,909k,R_0402_1005Metric,
+R16,1,41.2k,R_0402_1005Metric,
+C11,1,2.2n 50V,C_0402_1005Metric,
+L1,1,33uH,L_Bourns_SRN6045TA,SRN6045TA-330M
+R17,1,316k,R_0402_1005Metric,
+R19,1,191k,R_0402_1005Metric,
+C12,1,3.3n,C_0402_1005Metric,
+C13,1,100p C0G,C_0402_1005Metric,
+C14 C15,2,22u 16V,C_1206_3216Metric,
+U3,1,TLV75533PDBV,SOT-23-5,
+C16 C17 C19 C23 C24,5,1u,C_0402_1005Metric,
+U4,1,TPS2553DBV,SOT-23-6,"5 V for recognition, 110 to 150 mA limit"
+R21,1,210k,R_0402_1005Metric,
+U5,1,STM32G431KBT6,LQFP-32_7x7mm_P0.8mm,
+Y1,1,16MHz,Crystal_SMD_3225-4Pin_3.2x2.5mm,load 9 pF
+C25 C26,2,10p C0G,C_0402_1005Metric,
+TH1,1,10k NTC,R_0603_1608Metric,next to the main switch
+D6,1,green,LED_0603_1608Metric,
+D7,1,orange,LED_0603_1608Metric,lit when V+ is on
+J4,1,Debug,PinHeader_1x05_P1.27mm_Vertical,
+U6,1,TCAN334GDR,SOIC-8_3.9x4.9mm_P1.27mm,
+D4,1,NUP2105L,SOT-23,
+R24,1,120R,R_0805_2012Metric,
+J3,1,CAN to autopilot,JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal,pin 1 (5 V of the autopilot) is left open on purpose
+J2,1,To next module,SpringPins_1x10_P3.6mm,"spring pins, fitted from below"
+D5,1,BAT54S,SOT-23,protects the controller if EN touches V+

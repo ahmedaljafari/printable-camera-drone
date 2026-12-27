@@ -1,0 +1,15 @@
+partdown 3
+assembly "Power and sensor stack" {
+  // Take the lock screw out, then the modules slide out to the front
+  use dock = part("dock.part")
+  use insert = part("insert.part")
+  use power = assembly("module_power.asm")
+  use sensor = assembly("module_sensor.asm")
+  use lock_screw = part("screw.part", length: 30 mm)
+  frame lock = place(origin: [0, 29.5 mm, -32.2 mm], z: [0, 0, -1])
+  joint insert_in = fixed(dock.insert_seat, insert.seat, same_way: true)
+  joint unlock = prismatic(lock, lock_screw.seat, same_way: true, limit: 0..35 mm)
+  joint slide_power = prismatic(dock.rail, power.lid.rail, same_way: true, limit: 0..50 mm)
+  joint slide_sensor = prismatic(power.case.rail, sensor.lid.rail, same_way: true, limit: 0..50 mm)
+  fit lock_thread = threaded(lock_screw, insert)
+}

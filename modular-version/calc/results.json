@@ -1,0 +1,65 @@
+{
+ "mass_g": {
+  "dock with contacts": 12.6,
+  "power module": 43.7,
+  "sensor module": 40.7,
+  "lock screw and wires": 5,
+  "longer deck posts and screw caps": 1.5,
+  "taller legs, extra": 25.9,
+  "added": 129,
+  "before": 690,
+  "after": 820
+ },
+ "hover_min": {
+  "before": [
+   4.4,
+   4.9
+  ],
+  "after": [
+   3.9,
+   4.3
+  ]
+ },
+ "thrust_to_weight_limited": {
+  "before": 3.47,
+  "after": 2.92
+ },
+ "leg_side_margin": {
+  "first": 1.7,
+  "taller_scaled": 2.04,
+  "note": "The arm and its bolts see 1.6 x more twisting. Not checked."
+ },
+ "connector": {
+  "limit_a": 5,
+  "limit_w_at_22V": 111,
+  "share_of_rating": 0.28
+ },
+ "dovetail": {
+  "load_n": 23.5,
+  "shear_mpa": 0.085,
+  "allowed_mpa": 8,
+  "margin": 94,
+  "note": "8 MPa across printed layers is assumed. Wear and vibration not covered."
+ },
+ "heat_limit_w": {
+  "P": 1.42,
+  "S": 1.32,
+  "A": 1.42
+ },
+ "turntable": {
+  "motor_nm": 0.177,
+  "wind_10ms_nm": 0.067,
+  "margin_10ms": 2.6,
+  "max_wind_ms_margin_1_5": 13.2
+ },
+ "joint": {
+  "needed_nm": 0.07,
+  "motor_nm": 0.177,
+  "margin": 2.5,
+  "max_load_g_margin_1_5": 90
+ },
+ "motor_max": {
+  "amps_at_25V": 1.66,
+  "watts": 42
+ }
+}

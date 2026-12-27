@@ -1,0 +1,17 @@
+partdown 3
+part "4-in-1 speed controller 55 A" {
+  mass 17.5 g
+  color "#23272b"
+  bought
+  designation "55 A 4-in-1 ESC, 3-6S, 30.5 x 30.5 mm"
+  // rough: board 45 x 41 mm from a product listing, parts on it are stand-ins
+  sketch plan on xy { outline = rect(45 mm, 41 mm, corner: 2 mm) }
+  board = extrude(plan, 1.6 mm)
+  bolts = hole(board.top, at: grid(center: [0, 0], count: [2, 2], step: [30.5 mm, 30.5 mm]), d: 4 mm)
+  sketch sink_plan on board.top { sink = rect(22 mm, 33 mm, corner: 1 mm) }
+  sink = extrude(sink_plan, 4 mm)
+  sketch groove_plan on sink.top { grooves = repeat(rect(1.4 mm, 40 mm), at: row(from: [-8.4 mm, 0], to: [8.4 mm, 0], count: 7)) }
+  grooves = cut(groove_plan, depth: 2.4 mm)
+  color sink "#8a9097"
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

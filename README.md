@@ -71,6 +71,7 @@ printable-camera-drone/
 ├── docs/                          materials, FMEA, bench test plan
 ├── scripts/                       verify_budget.py, check_repo.py, make_checksums.py
 ├── tests/                         tests, including budgets that must fail
+├── modular-version/               newer drone with modules: boards, programs, 3D parts
 ├── release/                       release checklist
 └── media/                         film, pictures, film source
 ```
@@ -136,7 +137,7 @@ pytest
 
 [Watch the 1-minute film of the modular version](media/modular_drone_film.mp4) (no sound, 47 MB). It shows a newer version of the drone: assembly, two circuit boards, modules that slide in, their start-up and an animated flight.
 
-This version is also **computer design and simulation only**; nothing was built or flown. It is heavier (820 g, calculated), its hover time (about 4 minutes) is calculated, and the start-up times come from a simulation of the boards. Its design files are not in this repository: the files here belong to the first version.
+This version is also **computer design and simulation only**; nothing was built or flown. It is heavier (820 g, calculated), its hover time (about 4 minutes) is calculated, and the start-up times come from a simulation of the boards. All its design files are in [`modular-version/`](modular-version/README.md): circuit boards, board programs, 3D parts, report and build guide. The rest of this repository belongs to the first version.
 
 ## Known problems
 

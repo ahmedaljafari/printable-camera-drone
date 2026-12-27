@@ -1,0 +1,181 @@
+{
+ "main switch limit": {
+  "value": 4.932,
+  "allowed": [
+   4.5,
+   5.2
+  ],
+  "unit": "A"
+ },
+ "limit range with 7 % tolerance": [
+  4.59,
+  5.28
+ ],
+ "short peak for 25 ms": {
+  "value": 9.863,
+  "allowed": [
+   0,
+   10.5
+  ],
+  "unit": "A"
+ },
+ "soft start": {
+  "value": 52.416,
+  "allowed": [
+   20,
+   100
+  ],
+  "unit": "ms"
+ },
+ "current sense at the 2x peak": {
+  "value": 2.373,
+  "allowed": [
+   1.5,
+   3.3
+  ],
+  "unit": "V"
+ },
+ "switch control pin during reset": {
+  "value": 0.33,
+  "allowed": [
+   0,
+   0.7
+  ],
+  "unit": "V, off below 0.8"
+ },
+ "output-good level": {
+  "value": 16.828,
+  "allowed": [
+   15.5,
+   17.5
+  ],
+  "unit": "V"
+ },
+ "battery sense at 34 V": {
+  "value": 3.091,
+  "allowed": [
+   2,
+   3.3
+  ],
+  "unit": "V"
+ },
+ "5 V converter frequency": {
+  "value": 303.398,
+  "allowed": [
+   250,
+   350
+  ],
+  "unit": "kHz"
+ },
+ "5 V output": {
+  "value": 4.992,
+  "allowed": [
+   4.9,
+   5.1
+  ],
+  "unit": "V"
+ },
+ "coil ripple": {
+  "value": 0.386,
+  "allowed": [
+   0.3,
+   0.5
+  ],
+  "unit": "A"
+ },
+ "coil saturation margin": {
+  "value": 1.429,
+  "allowed": [
+   1.2,
+   9
+  ],
+  "unit": "x over the highest peak limit"
+ },
+ "ripple capacitor": {
+  "value": 3300.0,
+  "allowed": [
+   433.9037974683544,
+   10000.0
+  ],
+  "unit": "pF"
+ },
+ "feedback ripple, nominal": {
+  "value": 20.234,
+  "allowed": [
+   19,
+   25
+  ],
+  "unit": "mV"
+ },
+ "feedback ripple, lowest input": {
+  "value": 16.862,
+  "allowed": [
+   12,
+   25
+  ],
+  "unit": "mV"
+ },
+ "coupling capacitor": {
+  "value": 100.0,
+  "allowed": [
+   79.1139240506329,
+   150
+  ],
+  "unit": "pF"
+ },
+ "converter starts at": {
+  "value": 15.135,
+  "allowed": [
+   14,
+   16
+  ],
+  "unit": "V"
+ },
+ "recognition supply, lowest limit": {
+  "value": 110.292,
+  "allowed": [
+   100,
+   200
+  ],
+  "unit": "mA"
+ },
+ "recognition supply, highest limit": {
+  "value": 150.822,
+  "allowed": [
+   100,
+   200
+  ],
+  "unit": "mA"
+ },
+ "current into the controller if EN touches V+": {
+  "value": 2.16,
+  "allowed": [
+   0,
+   5
+  ],
+  "unit": "mA"
+ },
+ "power in that resistor": {
+  "value": 46.656,
+  "allowed": [
+   0,
+   62.5
+  ],
+  "unit": "mW"
+ },
+ "crystal load": {
+  "value": 9.0,
+  "allowed": [
+   8,
+   10
+  ],
+  "unit": "pF, 4 pF stray assumed"
+ },
+ "heat": {
+  "at_5A_w": 2.36,
+  "closed_box_can_lose_w": 1.42,
+  "continuous_current_a": 3.7,
+  "switch_rise_at_5A_c": 36,
+  "note": "estimate; 32.2 C/W is the maker's figure for a test board, a smaller board is hotter"
+ }
+}

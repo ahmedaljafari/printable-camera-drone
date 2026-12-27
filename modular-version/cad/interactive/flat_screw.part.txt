@@ -1,0 +1,14 @@
+partdown 3
+part "Flat head screw" {
+  material "304 stainless"
+  color "#c3c7cc"
+  bought
+  param d = 3 mm in 2..4 mm "Thread"
+  param length = 45 mm in 4..50 mm "Length"
+  designation "Flat head screw M{d:mm} x {length:mm}"
+  sketch half on xz { shape = polygon([[0, 0], [d, 0], [d / 2, -d / 2], [d / 2, -length], [0, -length]]) }
+  body = revolve(half, axis: y)
+  sketch key_plan on body.top { key = ngon(6, across: 0.66 * d) }
+  key = cut(key_plan, depth: 0.4 * d)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

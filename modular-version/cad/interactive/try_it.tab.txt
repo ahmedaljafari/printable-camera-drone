@@ -1,0 +1,308 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.160",
+ "physics": 8,
+ "result": "simulated",
+ "place": "park",
+ "design": {
+  "flexible": [
+   "strap",
+   "strap_flap"
+  ],
+  "finish": {
+   "battery": "matte"
+  }
+ },
+ "air": {},
+ "joints": {
+  "rear_left.spin": {
+   "sound": "motor"
+  },
+  "rear_right.spin": {
+   "sound": "motor"
+  },
+  "front_left.spin": {
+   "sound": "motor"
+  },
+  "front_right.spin": {
+   "sound": "motor"
+  },
+  "camera_tilt": {
+   "friction": "0.05 N·m",
+   "sound": "plain"
+  },
+  "stack.unlock": {
+   "friction": "0.5 N",
+   "sound": "ratchet"
+  },
+  "stack.slide_power": {
+   "friction": "3 N"
+  },
+  "stack.slide_sensor": {
+   "friction": "3 N"
+  }
+ },
+ "camera": {
+  "from": [
+   "35 deg",
+   "14 deg"
+  ],
+  "at": [
+   "design",
+   0,
+   0,
+   "30 mm"
+  ],
+  "span": "620 mm"
+ },
+ "scenes": [
+  {
+   "title": "Take off",
+   "duration": "13 s",
+   "expect": [
+    "design stays upright",
+    "design on floor"
+   ],
+   "inputs": [
+    "76 mm <= rear_left.arm.motor_xy <= 88 mm"
+   ],
+   "readouts": [
+    {
+     "name": "Propeller speed",
+     "rpm": "rear_left.spin"
+    },
+    {
+     "name": "Height",
+     "rise": "design"
+    }
+   ],
+   "steps": [
+    {
+     "t": "0.5 s",
+     "for": "2 s",
+     "fly": [
+      0,
+      0,
+      "700 mm"
+     ],
+     "spinSpeed": "24000 rpm",
+     "button": "Take off"
+    },
+    {
+     "t": "0.5 s",
+     "for": "1.5 s",
+     "camera": {
+      "span": "1300 mm"
+     }
+    },
+    {
+     "t": "4 s",
+     "for": "2 s",
+     "fly": [
+      "300 mm",
+      "-500 mm",
+      "800 mm"
+     ],
+     "spinSpeed": "24000 rpm",
+     "button": "Fly forward"
+    },
+    {
+     "t": "7 s",
+     "for": "2.5 s",
+     "fly": [
+      0,
+      0,
+      "150 mm"
+     ],
+     "spinSpeed": "24000 rpm",
+     "button": "Land"
+    },
+    {
+     "t": "10.5 s",
+     "for": "0.7 s",
+     "fly": [
+      0,
+      0,
+      "40 mm"
+     ],
+     "spinSpeed": 0
+    },
+    {
+     "t": "10.5 s",
+     "for": "1.5 s",
+     "camera": {
+      "span": "620 mm"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Swap the module",
+   "duration": "9 s",
+   "expect": [
+    "joint of stack.slide_sensor under 1 mm",
+    "joint of stack.unlock under 1 mm"
+   ],
+   "inputs": [],
+   "place": "workbench",
+   "design": {
+    "flexible": [
+     "strap",
+     "strap_flap"
+    ],
+    "finish": {
+     "battery": "matte"
+    },
+    "fixed": true,
+    "at": [
+     0,
+     0,
+     "162 mm"
+    ]
+   },
+   "props": {
+    "stand": {
+     "fixed": true,
+     "material": "wood",
+     "shapes": [
+      {
+       "box": [
+        "34 mm",
+        "34 mm",
+        "119 mm"
+       ],
+       "at": [
+        "-52 mm",
+        "-52 mm",
+        "59.5 mm"
+       ],
+       "color": "#b98d5a"
+      },
+      {
+       "box": [
+        "34 mm",
+        "34 mm",
+        "119 mm"
+       ],
+       "at": [
+        "-52 mm",
+        "52 mm",
+        "59.5 mm"
+       ],
+       "color": "#b98d5a"
+      },
+      {
+       "box": [
+        "34 mm",
+        "34 mm",
+        "119 mm"
+       ],
+       "at": [
+        "52 mm",
+        "-52 mm",
+        "59.5 mm"
+       ],
+       "color": "#b98d5a"
+      },
+      {
+       "box": [
+        "34 mm",
+        "34 mm",
+        "119 mm"
+       ],
+       "at": [
+        "52 mm",
+        "52 mm",
+        "59.5 mm"
+       ],
+       "color": "#b98d5a"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "from": [
+     "0 deg",
+     "5 deg"
+    ],
+    "at": [
+     "bottom",
+     0,
+     "-20 mm",
+     "-14 mm"
+    ],
+    "span": "250 mm"
+   },
+   "steps": [
+    {
+     "t": "0.5 s",
+     "for": "1.2 s",
+     "drive": "stack.unlock",
+     "to": "35 mm",
+     "hold": "999 s",
+     "button": "Remove the lock screw"
+    },
+    {
+     "t": "2.2 s",
+     "for": "1.4 s",
+     "drive": "stack.slide_sensor",
+     "to": "50 mm",
+     "button": "Slide the module out"
+    },
+    {
+     "t": "4.6 s",
+     "for": "1.4 s",
+     "drive": "stack.slide_sensor",
+     "to": 0,
+     "button": "Slide it back in"
+    },
+    {
+     "t": "6.6 s",
+     "for": "1.2 s",
+     "drive": "stack.unlock",
+     "to": 0,
+     "button": "Lock it"
+    }
+   ]
+  },
+  {
+   "title": "Aim the camera",
+   "duration": "4 s",
+   "expect": [
+    "design stays upright"
+   ],
+   "inputs": [],
+   "camera": {
+    "from": [
+     "-12 deg",
+     "10 deg"
+    ],
+    "at": [
+     "design",
+     0,
+     "-40 mm",
+     "30 mm"
+    ],
+    "span": "230 mm"
+   },
+   "steps": [
+    {
+     "t": "0.5 s",
+     "for": "1 s",
+     "drive": "camera_tilt",
+     "to": "30 deg",
+     "button": "Tilt up"
+    },
+    {
+     "t": "2.2 s",
+     "for": "1 s",
+     "drive": "camera_tilt",
+     "to": 0,
+     "button": "Level"
+    }
+   ]
+  }
+ ],
+ "about": "Fly it, swap a module, aim the camera"
+}

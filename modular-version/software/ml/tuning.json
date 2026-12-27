@@ -1,0 +1,31 @@
+{
+ "note": "simulated; score = worst of 30 new units, lower is better; median of 4 repeats; 20 trial moves each",
+ "motor only": {
+  "start gains": 0.64,
+  "random search": 0.43,
+  "learned search": 0.44,
+  "kp_nm_per_rad": 4.67,
+  "kd_nm_s_per_rad": 0.0077
+ },
+ "arm, empty": {
+  "start gains": 1.25,
+  "random search": 0.68,
+  "learned search": 0.67,
+  "kp_nm_per_rad": 6.8,
+  "kd_nm_s_per_rad": 0.0078
+ },
+ "arm, loaded": {
+  "start gains": 6.9,
+  "random search": 2.11,
+  "learned search": 2.32,
+  "kp_nm_per_rad": 11.13,
+  "kd_nm_s_per_rad": 0.0068
+ },
+ "antenna": {
+  "start gains": 0.64,
+  "random search": 0.43,
+  "learned search": 0.42,
+  "kp_nm_per_rad": 4.89,
+  "kd_nm_s_per_rad": 0.0078
+ }
+}

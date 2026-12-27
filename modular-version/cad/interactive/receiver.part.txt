@@ -1,0 +1,14 @@
+partdown 3
+part "Radio receiver" {
+  mass 1.5 g
+  color "#2b4a8b"
+  bought
+  designation "2.4 GHz ELRS receiver, about 18 x 11 mm"
+  // rough: typical small receiver, held by double-sided tape
+  sketch plan on xy { outline = rect(18 mm, 11 mm, corner: 1 mm) }
+  board = extrude(plan, 1.2 mm)
+  sketch can_plan on board.top { can = rect(10 mm, 8 mm, center: [-1 mm, 0]) }
+  can = extrude(can_plan, 1.6 mm)
+  color can "#c3c7cc"
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

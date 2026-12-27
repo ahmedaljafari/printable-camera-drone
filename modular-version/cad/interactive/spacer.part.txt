@@ -1,0 +1,11 @@
+partdown 3
+part "Nylon spacer M3" {
+  material "PA12"
+  color "#f4f4f0"
+  bought
+  param length = 5 mm in 3..25 mm "Length"
+  designation "M3 nylon spacer, {length:mm} mm"
+  sketch plan on xy { outline = circle(d: 5.5 mm) - circle(d: 3.2 mm) }
+  spacer = extrude(plan, length)
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

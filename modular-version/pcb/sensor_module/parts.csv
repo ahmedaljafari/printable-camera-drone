@@ -1,0 +1,47 @@
+references,quantity,value,footprint,note
+J1,1,Module contacts,WirePads_1x10_P2.54mm,"wires to the gold pads in the lid, same numbers as the common connector"
+F1,1,1A,Fuse_Littelfuse-NANO2-451_453,Littelfuse 0451001
+R1,1,10k,R_0402_1005Metric,shows that a module is present
+R2 R13 R22 R23,4,10k,R_0402_1005Metric,
+R3 R5 R8 R11,4,100k,R_0402_1005Metric,
+D1,1,BAT54S,SOT-23,protects the controller if EN touches V+
+U1,1,LM5164DDA,HSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.1mm_ThermalVias,"3.3 V, 1 A, 300 kHz"
+C1 C2,2,4.7u 50V,C_1206_3216Metric,
+C3,1,100n 50V,C_0402_1005Metric,
+R4,1,909k,R_0402_1005Metric,
+R6,1,27.4k,R_0402_1005Metric,
+C4,1,2.2n 50V,C_0402_1005Metric,
+L1,1,33uH,L_Bourns_SRN6045TA,SRN6045TA-330M
+R7,1,174k,R_0402_1005Metric,
+R9,1,140k,R_0402_1005Metric,
+C5,1,3.3n,C_0402_1005Metric,
+C6,1,220p C0G,C_0402_1005Metric,
+C7 C8,2,22u 16V,C_1206_3216Metric,
+U2,1,TLV75533PDBV,SOT-23-5,
+C9 C10 C11 C30 C31 C33,6,1u,C_0402_1005Metric,
+U3,1,TPS2116DRL,SOT-583-8,"takes the sensor supply when it is present, otherwise the small supply"
+R10,1,187k,R_0402_1005Metric,
+R12,1,10k,R_0402_1005Metric,low while the sensors have no supply
+C12,1,10u 10V,C_0603_1608Metric,
+U4,1,STM32H563RIT6,LQFP-64_10x10mm_P0.5mm,camera input and CAN FD
+C13 C14,2,2.2u,C_0402_1005Metric,
+C15 C16 C17 C18 C22 C25 C27 C28 C29 C32 C34,11,100n,C_0402_1005Metric,
+C19 C26,2,4.7u,C_0603_1608Metric,
+C20,1,1u,C_0402_1005Metric,analog supply pin
+C21,1,100n,C_0402_1005Metric,backup supply pin
+Y1,1,16MHz,Crystal_SMD_3225-4Pin_3.2x2.5mm,load 9 pF
+C23 C24,2,10p C0G,C_0402_1005Metric,
+R14,1,1k,R_0402_1005Metric,
+D3,1,green,LED_0603_1608Metric,for tests; keep it off while the camera works
+J3,1,Debug,PinHeader_1x05_P1.27mm_Vertical,"holes only, no header fitted"
+U5,1,TCAN334GDR,SOIC-8_3.9x4.9mm_P1.27mm,
+D2,1,NUP2105L,SOT-23,
+R15,1,120R,R_0805_2012Metric,
+U6,1,VL53L5CX,ST_VL53L5CX,"distance sensor, 8 x 8 zones"
+R16 R17,2,2.2k,R_0402_1005Metric,
+R18 R19 R20 R21,4,47k,R_0402_1005Metric,
+U7,1,LSM6DSOTR,LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y,"motion sensor, 6 axes"
+J2,1,OV2640 camera,Amphenol_F32R-1A7x1-11024_1x24-1MP_P0.5mm_Horizontal,"CHECK ON THE REAL CAMERA: which end is pin 1, and contact side (F32R = contacts below, F32Q = contacts above, same pads)"
+U8,1,TLV75528PDBV,SOT-23-5,camera 2.8 V
+U9,1,TLV75512PDBV,SOT-23-5,camera 1.2 V
+R24,1,33R,R_0402_1005Metric,

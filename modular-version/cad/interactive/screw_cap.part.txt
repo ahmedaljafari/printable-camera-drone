@@ -1,0 +1,13 @@
+partdown 3
+part "Soft cap for an M3 screw end" {
+  material "TPU"
+  color "#f0713a"
+  bought
+  designation "Soft cap for M3 thread, about 6 mm tall"
+  // why: a hard crash must not push a bare screw end into the battery
+  sketch plan on xy { outline = circle(d: 5.5 mm) }
+  cap = extrude(plan, 6.2 mm)
+  bore = hole(cap.bottom, at: [0, 0], d: 3.05 mm, depth: 4.6 mm)
+  soft = fillet(edges(cap.top), 1 mm)
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

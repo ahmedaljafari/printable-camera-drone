@@ -1,0 +1,21 @@
+partdown 3
+part "Flight controller F7" {
+  mass 7.4 g
+  color "#1d5c3f"
+  bought
+  designation "F7 flight controller, 30.5 x 30.5 mm"
+  // rough: board 37 x 37 mm from a product listing, parts on it are stand-ins
+  sketch plan on xy { outline = rect(37 mm, 37 mm, corner: 3 mm) }
+  board = extrude(plan, 1.6 mm)
+  bolts = hole(board.top, at: grid(center: [0, 0], count: [2, 2], step: [30.5 mm, 30.5 mm]), d: 4 mm)
+  sketch chip_plan on board.top { chip = rect(10 mm, 10 mm, turn: 45 deg) }
+  chip = extrude(chip_plan, 1.2 mm)
+  sketch small_plan on board.top { small = repeat(rect(4 mm, 4 mm), at: [[-11 mm, 4 mm], [11 mm, -4 mm], [0, 13 mm]]) }
+  small_chips = extrude(small_plan, 1 mm)
+  sketch usb_plan on board.top { usb = rect(6 mm, 9 mm, center: [-15 mm, -4 mm]) }
+  usb = extrude(usb_plan, 3 mm)
+  color chip "#23272b"
+  color small_chips "#23272b"
+  color usb "#c3c7cc"
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

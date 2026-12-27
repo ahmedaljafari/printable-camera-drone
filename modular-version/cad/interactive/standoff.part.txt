@@ -1,0 +1,12 @@
+partdown 3
+part "Aluminium standoff M3 x 30" {
+  material "6061-T6"
+  color "#f0713a"
+  bought
+  designation "M3 x 30 mm female-female round standoff, 5 mm"
+  sketch plan on xy { outline = circle(d: 5 mm) }
+  post = extrude(plan, 30 mm)
+  low = hole(post.bottom, at: [0, 0], thread: "M3", depth: 8 mm)
+  high = hole(post.top, at: [0, 0], thread: "M3", depth: 8 mm)
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,17 @@
+partdown 3
+assembly "Power and communication module" {
+  use case = part("case_power.part")
+  use lid = part("lid.part")
+  use board = part("board_power.part")
+  use rear_screws = part("screw.part", d: 2.5 mm, length: 8 mm, copies: 2)
+  use front_screw = part("flat_screw.part", d: 2.5 mm, length: 8 mm)
+  use board_screws = part("screw.part", d: 2 mm, length: 4 mm, copies: 4)
+  joint lid_on = fixed(case.home, lid.home, same_way: true)
+  joint board_on = fixed(case.home, board.home, same_way: true)
+  joint rear_screws_in = fixed(lid.rear_screws, rear_screws.seat, same_way: true)
+  joint front_screw_in = fixed(lid.front_screw, front_screw.seat, same_way: true)
+  fit rear_threads = threaded(rear_screws, case)
+  fit front_thread = threaded(front_screw, case)
+  joint board_screws_in = fixed(board.screw_seats, board_screws.seat, same_way: true)
+  fit board_threads = threaded(board_screws, case)
+}

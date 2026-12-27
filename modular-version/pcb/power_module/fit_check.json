@@ -1,0 +1,8 @@
+{
+ "solids": 79,
+ "board_thickness": 1.51,
+ "hits": [],
+ "free_height_to_lid": 1.06,
+ "smallest_gap_board_to_case": 1.6,
+ "plug_hits_mm3": 0.0
+}

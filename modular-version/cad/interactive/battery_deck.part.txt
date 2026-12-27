@@ -1,0 +1,46 @@
+partdown 3
+part "Battery deck" {
+  material "PETG"
+  color "#e9e6df"
+  made by print(walls: 4, infill: 40)
+
+  param thick = 3 mm in 2.5..5 mm "Floor thickness"
+  param pack_l = 78 mm in 60..80 mm "Battery length"
+  param pack_w = 38 mm in 30..38 mm "Battery width"
+  param rim = 6 mm in 4..10 mm "Tray wall height"
+  let mid = 3 mm
+  let gap = 0.4 mm
+  let wall = 2.2 mm
+  let side = pack_w / 2 + gap
+  let fore = pack_l / 2 + gap
+  let b = 38 mm / sqrt(2)
+
+  // why: narrow at the ends, so it stays clear of the propeller circles
+  sketch plan on xy {
+    floor_shape = rect(2 * (side + wall), 70 mm, center: [0, mid])
+    middle = rect(52 mm, 32 mm, center: [0, mid])
+    tongue = rect(24 mm, 2 * (fore + wall), center: [0, mid])
+    ears = spin(slot(from: [b - 8 mm, b - 8 mm], to: [b, b], width: 11 mm), count: 4)
+    outline = round(floor_shape + middle + tongue + ears, 1.5 mm)
+  }
+  deck = extrude(plan, thick)
+  // Low walls stop the pack sliding, with gaps where the strap goes
+  sketch wall_plan on deck.top {
+    left_wall = repeat(rect(wall, 18 mm, center: [side + wall / 2, 0]), at: [[0, mid - 23 mm], [0, mid + 23 mm]])
+    right_wall = repeat(rect(wall, 18 mm, center: [-side - wall / 2, 0]), at: [[0, mid - 23 mm], [0, mid + 23 mm]])
+    end_walls = repeat(rect(18 mm, wall, center: [0, 0]), at: [[0, mid - fore - wall / 2], [0, mid + fore + wall / 2]])
+  }
+  walls = extrude(wall_plan, rim)
+  // The strap goes down through these and under the deck
+  sketch strap_plan on deck.top { slots = repeat(rect(3 mm, 23 mm, corner: 1.4 mm), at: [[side + 0.9 mm, mid], [-side - 0.9 mm, mid]]) }
+  strap_slots = cut(strap_plan)
+  sketch vent_plan on deck.top { vents = repeat(slot(from: [-7 mm, 0], to: [7 mm, 0], width: 7 mm), at: row(from: [0, mid - 26 mm], to: [0, mid + 26 mm], count: 5)) }
+  vents = cut(vent_plan)
+  bolts = hole(deck.bottom, at: ring(center: [0, 0], d: 76 mm, count: 4, start: 45 deg), d: 3.4 mm)
+
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame pack_seat = place(origin: [0, mid, thick], z: [0, 0, 1])
+  frame strap_seat = place(origin: [0, mid, 0], z: [0, 0, 1])
+  frame bolt_heads = axis(bolts, at: deck.top)
+  frame print_bed = place(deck.bottom, at: [0, 0])
+}

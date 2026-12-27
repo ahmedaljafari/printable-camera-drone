@@ -1,0 +1,14 @@
+partdown 3
+part "Contact board" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#1d6b45"
+  bought
+  designation "Contact board, 36.4 x 7.6 x 1.6 mm, hard gold"
+  sketch plan on xy(1.4 mm) { outline = rect(36.4 mm, 7.6 mm, corner: 0.5 mm) }
+  board = extrude(plan, 1.57 mm)
+  // Ten gold contacts. The three ground contacts are longer, so they touch first
+  sketch pad_plan on board.top { pads = repeat(rect(2.6 mm, 5 mm), at: row(from: [-9 mm, 0], to: [12.6 mm, 0], count: 7)) + repeat(rect(2.6 mm, 6.8 mm), at: [[-16.2 mm, 0], [-12.6 mm, 0], [16.2 mm, 0]]) }
+  pads = extrude(pad_plan, 0.03 mm)
+  color pads "#d9a93a"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

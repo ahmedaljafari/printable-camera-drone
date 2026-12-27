@@ -1,0 +1,32 @@
+partdown 3
+part "Lid with dovetail" {
+  material "PETG"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  color "#e9e6df"
+  // z = 0 is the shoulder. The 3 mm tongue above it slides into the dock or into the module above
+  sketch plan on xy { outline = rect(50 mm, 50 mm, corner: 6 mm) + rect(14 mm, 15 mm, center: [0, 26.5 mm], corner: 2.5 mm) + rect(12 mm, 12 mm, center: [0, -26 mm], corner: 2.5 mm) }
+  plate = extrude(plan, 2.5 mm, down: true)
+  sketch tongue_shape on xz(24.5 mm) { rail = polygon([[-19 mm, -0.5 mm], [19 mm, -0.5 mm], [19 mm, 0], [22 mm, 3 mm], [-22 mm, 3 mm], [-19 mm, 0]]) }
+  tongue = extrude(tongue_shape, 46 mm, down: true)
+  // Ramp that pushes the spring pins in
+  sketch ramp_shape on yz { ramp = polygon([[21.6 mm, 1.5 mm], [21.6 mm, 3.1 mm], [18 mm, 3.1 mm], [18.3 mm, 3 mm]]) }
+  ramp = cut(ramp_shape, depth: 36.8 mm, both: true)
+  sketch notch_plan on xy(3 mm) { notch = rect(6.8 mm, 14 mm, center: [0, 18.6 mm]) }
+  notch = cut(notch_plan, depth: 3 mm)
+  sketch pad_plan on xy(3 mm) { seat = rect(36.8 mm, 8 mm) }
+  pad_seat = cut(pad_plan, depth: 1.6 mm)
+  sketch wire_plan on xy { wires = rect(34 mm, 4 mm) }
+  wire_slot = cut(wire_plan)
+  sketch rear_plan on xy(3 mm) { heads = repeat(circle(d: 5.2 mm), at: [[-15.5 mm, 19.4 mm], [15.5 mm, 19.4 mm]]) }
+  // why: 15.5 mm from the middle keeps the screw heads clear of the slanted rail
+  head_wells = cut(rear_plan, depth: 3.2 mm)
+  rear_holes = hole(plate.bottom, at: [[-15.5 mm, -19.4 mm], [15.5 mm, -19.4 mm]], d: 2.8 mm)
+  front_hole = hole(plate.top.near([0, -30 mm, 0]), at: [0, -28.6 mm], d: 2.8 mm, countersink_d: 5.6 mm)
+  lock_hole = hole(plate.bottom, at: [0, -29.5 mm], d: 3.4 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame rail = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame rear_screws = axis(rear_holes, at: head_wells.floor)
+  frame front_screw = place(origin: [0, -28.6 mm, 0], z: [0, 0, 1])
+  frame print_bed = place(plate.bottom, at: [0, 10 mm])
+}

@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Build guide</title><style>
+@page{size:A4;margin:14mm 16mm 13mm}body{font:10pt/1.4 "Segoe UI",sans-serif;color:#1c2329;margin:0}h1{font-size:22pt;line-height:1.15;margin:0 0 4mm}h2{font-size:14pt;margin:5mm 0 1.6mm;color:#145a72;break-after:avoid}p,ul,ol{margin:0 0 2.6mm}li{margin-bottom:.8mm}
+table{border-collapse:collapse;width:100%;margin:1.5mm 0 3.5mm;break-inside:avoid}th,td{border-bottom:.3mm solid #cdd5da;padding:1.3mm 2mm;text-align:left;vertical-align:top}th{background:#eaf0f3}
+.note{border-left:1.2mm solid #f0713a;background:#fdf3ec;padding:2.5mm 3.5mm;margin:3mm 0;break-inside:avoid}figure{margin:2mm 0 4mm;break-inside:avoid}img{width:100%;display:block;object-fit:contain;background:#dfe5ea}figcaption{font-size:9pt;color:#4b5861;margin-top:1mm}.two{display:grid;grid-template-columns:1fr 1fr;gap:5mm}.sub{color:#4b5861}a{color:#145a72}.box li{list-style:'☐  '}ul.box{padding-left:6mm}</style>
+<h1>Build guide and first tests</h1><p class="sub">Reconfigurable smart modules, version 0.1, December 2026<br>Ahmed Aljafari, Technical University of Cluj-Napoca</p>
+<div class="note"><b>Nothing has been built or tested yet.</b> An engineer must check the boards and the assembly before ordering and before the first power-up. LiPo batteries can catch fire: never leave them unattended. For the first tests use a supply with a current limit, not the battery.</div>
+<p>The order matters: start a step only when the one before it has worked. The drone comes last.</p><h2>1. Before buying</h2><ul class="box"><li>An electronics engineer has reviewed boards P, S and the contact board.</li>
+<li>The real camera was compared with board S: which end is contact 1 and on which side the contacts are.</li>
+<li>The holes of the motor and its controller were compared with the makers' drawings.</li>
+<li>The parts list is in <i>docs/bom.csv</i>, the parts of the boards in the <i>parts.csv</i> files.</li></ul>
+<h2>2. Printing the parts</h2><ul class="box"><li>Material: PETG. First print one dock (<i>dock_x1</i>) and one lid (<i>lid_x3</i>).</li>
+<li>The lid must slide in by hand, without a hammer and without visible play. If not, change the 0.2 mm gap in <i>cad/build.py</i>.</li>
+<li>A reversed lid must stop before the contacts.</li>
+<li>Print the rest only after this test.</li></ul>
+<h2>3. Board P, first power</h2><ul class="box"><li>Order the board assembled or solder the parts by <i>parts.csv</i>. The J2 pins and the battery cable come last.</li>
+<li>With a multimeter: no short between V+ and GND, 5 V and GND, 3.3 V and GND.</li>
+<li>Supply: 24 V, limit 0.1 A. Check 5 V and 3.3 V. The V+ contacts of J2 must stay at zero.</li>
+<li>If the supply reaches its limit or a part gets hot, switch off and find the cause.</li></ul>
+<h2>4. The program</h2><ul class="box"><li>Build the programs: <i>python software/firmware/build.py</i>. Load <i>power.hex</i> on board P and <i>sensor.hex</i> on board S through the 5-contact debug connector (3.3 V, SWDIO, SWCLK, NRST, GND) with an ST-LINK.</li>
+<li><b>They have never run on a real board.</b> First load them with the supply limited to 0.1 A.</li>
+<li>Lamp of board P: steady = working, one short blink every 2 seconds = no module, otherwise count the flashes: they are the fault number (table in <i>software/README.md</i>).</li>
+<li>Run the tests on the computer after every change.</li>
+<li>Without a module: V+ off. With a 10 kΩ resistor between ID and GND but no module: V+ must stay off and the “no hello” error must appear.</li></ul>
+<h2>5. Load and short circuit</h2><ul class="box"><li>Raise the current in steps of 1 A, 10 minutes each. Measure the temperature of switch U1, transistor Q1 and the pins.</li>
+<li>Stop at 80 °C on the board or 60 °C on the case.</li>
+<li>Short V+ to GND, first with the supply limited to 1 A, then higher. The switch must turn off and stay off.</li>
+<li>Repeat between V+ and EN, which are neighbours.</li></ul>
+<h2>6. Contact board and cables</h2><ul class="box"><li>Solder the wires on the back, by the names on the board: 20 AWG for V+ and GND, thin wires for signals.</li>
+<li>Fit R1 (22 kΩ) <b>only</b> in module A.</li>
+<li>In module A connect V+, GND, CAN H and CAN L to the motor controller. Leave the 5 V and EN wires insulated.</li>
+<li>Check every contact with a multimeter, from the pin of P to the board below.</li>
+<li>The CAN bus needs 120 Ω at both ends. On boards P and S close the solder jumper JP1 <b>only</b> on a board at an end. For the motor controller, see the maker's instructions.</li></ul>
+<div class="note"><b>Do not insert or remove modules with the battery connected</b> until step 5 has been passed.</div><h2>7. Antenna turntable and arm</h2><ul class="box"><li>Fix the base to the table. Start with the supply limited to 1 A.</li>
+<li>Calibrate the motor without a load, with the maker's program. Set the position and torque limits there too.</li>
+<li>First move: 10°, low speed, hands away. Cut the power if it vibrates.</li>
+<li>Arm: limits between −20° and 200°. On a flat table it would hit the table below about −24°.</li>
+<li>Check the stop: pull the CAN cable during a slow move. The motor must stop.</li>
+<li>Record the test move for each configuration, at least 30 times, to train the models.</li>
+<li>Fit the cover last, pulled tight. Turn the panel one full turn by hand before power.</li></ul>
+<h2>8. Drone</h2><ul class="box"><li>Do all ground tests <b>without propellers</b>.</li>
+<li>Check the data link to the autopilot: a removed or broken module must not stop the flight.</li>
+<li>Set the autopilot's action for a lost radio link and test it without propellers: switch off the remote control.</li>
+<li>Measure the depth of the motor threads: the screws go in 3 mm and must not reach the windings. Check with a multimeter that no motor wire touches a screw.</li>
+<li>Board P needs its own fused branch at the battery plug: a splitter XT60 to XT60 and XT30 with a 7.5 A fuse (32 V DC or more) within 50 mm of the plug.</li>
+<li>Set a loud battery alarm at 3.5 V per cell and a flight timer. Land at once when it sounds.</li>
+<li>Battery deck: use M3 x 30 posts, not the 25 mm ones of the first drone, and push a soft cap on each of the four long screw ends.</li>
+<li>Weigh the drone. The calculated value is 820 g; above 850 g repeat the calculations.</li>
+<li>Check the flight rules and drone registration before flying.</li>
+<li>First flight: outdoors, no people nearby, 1 m high, 1 minute at most. Then check the screws and the temperature.</li>
+<li>Land only on flat ground: 6.8 mm remain under the module.</li></ul>
+<h2>9. What to write down in each test</h2><p>Date, voltage, current, duration, air temperature, highest temperature, what happened, and a photo. These values replace the estimates in the report.</p></html>

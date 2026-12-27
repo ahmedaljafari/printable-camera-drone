@@ -1,0 +1,20 @@
+partdown 3
+part "Micro camera 19 mm" {
+  mass 9 g
+  color "#23272b"
+  bought
+  designation "19 x 19 mm micro camera, M2 side screws"
+  // rough: typical 19 mm micro camera, weight assumed
+  sketch plan on xz(-8 mm) { outline = rect(19 mm, 19 mm, corner: 2 mm) }
+  body = extrude(plan, 16 mm)
+  sketch lens_plan on body.front { lens = circle(d: 14 mm) }
+  lens = extrude(lens_plan, 6 mm)
+  sketch glass_plan on lens.end { glass = circle(d: 10 mm) }
+  glass = cut(glass_plan, depth: 1.5 mm)
+  color glass.floor "#4d8fd6"
+  threads_l = hole(body.right, at: [0, 0], thread: "M2", depth: 5 mm)
+  threads_r = hole(body.left, at: [0, 0], thread: "M2", depth: 5 mm)
+  frame pivot = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  frame screw_left = place(origin: [12.8 mm, 0, 0], z: [1, 0, 0])
+  frame screw_right = place(origin: [-12.8 mm, 0, 0], z: [-1, 0, 0])
+}

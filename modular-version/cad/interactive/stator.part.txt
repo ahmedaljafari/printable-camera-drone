@@ -1,0 +1,18 @@
+partdown 3
+part "Motor 2207 1750KV, stator" {
+  mass 17 g
+  color "#3a3f45"
+  bought
+  designation "2207 1750KV brushless motor, M5 shaft, 4x M3 on 16 mm circle"
+  // rough: simple shape. Outside sizes from a published 2207 drawing
+  sketch flange_plan on xy { outline = circle(d: 21 mm) }
+  flange = extrude(flange_plan, 2.5 mm)
+  sketch neck_plan on flange.top { outline = circle(d: 11 mm) }
+  neck = extrude(neck_plan, 4 mm)
+  sketch core_plan on xy(6 mm) { outline = circle(d: 22 mm) - spin(slot(from: [8 mm, 0], to: [13 mm, 0], width: 1.6 mm), count: 12) }
+  core = extrude(core_plan, 8 mm)
+  bearing = hole(flange.bottom, at: [0, 0], d: 5.4 mm)
+  threads = hole(flange.bottom, at: ring(center: [0, 0], d: 16 mm, count: 4, start: 45 deg), thread: "M3", depth: 2.5 mm)
+  color core "#b87333"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

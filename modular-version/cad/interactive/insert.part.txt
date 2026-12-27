@@ -1,0 +1,9 @@
+partdown 3
+part "Brass insert M3" {
+  material "360 brass"
+  bought
+  designation "M3 threaded insert, 4.2 mm hole, 4 mm long"
+  sketch plan on xy { ring = circle(d: 4.2 mm) - circle(d: 2.5 mm) }
+  body = extrude(plan, 4 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

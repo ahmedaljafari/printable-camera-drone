@@ -1,0 +1,30 @@
+{
+ "v": 1,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-27T08:00:00Z"
+ },
+ "title": "Camera drone with smart modules",
+ "units": "metric",
+ "couldInjure": true,
+ "risks": [
+  "injury"
+ ],
+ "suggest": [
+  {
+   "title": "Try it",
+   "about": "Fly it, swap a module, aim the camera"
+  },
+  {
+   "title": "Build it",
+   "about": "Print, buy and assemble it"
+  }
+ ],
+ "safetyCheck": {
+  "risks": [
+   "injury"
+  ],
+  "outcome": "done",
+  "at": "2026-12-26T23:45:26.382Z"
+ }
+}
